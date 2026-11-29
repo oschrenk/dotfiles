@@ -42,7 +42,6 @@ local function picker_left(session_id, window)
   return math.max(0, (area - sidebar_width()) / (2 * area) - PICKER_SIZE / 2)
 end
 
-rex.unbind("cmd+n", "client.window.new")
 rex.unbind("cmd+shift+s")
 rex.bind("alt+shift+left", "pane.resize", { direction = "left" })
 rex.bind("alt+shift+right", "pane.resize", { direction = "right" })
