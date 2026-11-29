@@ -7,11 +7,11 @@
 
 stdenvNoCC.mkDerivation rec {
   pname = "socktainer";
-  version = "1.6.0";
+  version = "1.6.1";
 
   src = fetchurl {
     url = "https://github.com/socktainer/socktainer/releases/download/v${version}/socktainer.zip";
-    hash = "sha256-MbYdLUbRKMeGv4onOueaZqr4z1W2EC66/jaY6yDlukg=";
+    hash = "sha256-lpEVsR1Flkz5biwp1E0hXrcpo/1ZHxPzXbBk3+esMj8=";
   };
 
   nativeBuildInputs = [ unzip ];

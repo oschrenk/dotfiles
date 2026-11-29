@@ -104,7 +104,7 @@ in
 
       # capture and sync AI agent sessions
       # see https://docs.atuin.sh/18.24/ai/threads/
-      threads.capture = true;
+      threads.enabled = true;
 
       # files whose contents a captured session never keeps, on top of the built-in ones
       # see https://docs.atuin.sh/18.24/configuration/config/#sensitive_files

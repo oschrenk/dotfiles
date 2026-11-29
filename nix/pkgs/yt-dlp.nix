@@ -9,11 +9,11 @@
 
 stdenvNoCC.mkDerivation rec {
   pname = "yt-dlp-bin";
-  version = "2026.10.21";
+  version = "2026.11.23";
 
   src = fetchurl {
     url = "https://github.com/yt-dlp/yt-dlp/releases/download/${version}/yt-dlp_macos";
-    hash = "sha256-em/nHX1oDx+wrBjUlJhz132yhZ6QAXwPRL2Usjvk7kA=";
+    hash = "sha256-V2VIVIhtA5inmIlarfUXPidJ+7XiSbnzcoAiqzduEfs=";
   };
 
   dontUnpack = true;

@@ -6,11 +6,11 @@
 
 stdenvNoCC.mkDerivation rec {
   pname = "cottage";
-  version = "0.8.1";
+  version = "0.9.3";
 
   src = fetchurl {
     url = "https://github.com/sayanarijit/cottage/releases/download/v${version}/cottage-aarch64-apple-darwin-v${version}.tar.gz";
-    hash = "sha256-nOHXZAnzxeV8Odv+v3jB825xl+FOVXuy0C7HAfxgM28=";
+    hash = "sha256-gWs7EuWKxRpkeS54vs/of25goIPYqfVZOiBStRO2wYc=";
   };
 
   sourceRoot = ".";

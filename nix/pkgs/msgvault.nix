@@ -7,7 +7,7 @@
 }:
 
 let
-  version = "0.22.0";
+  version = "0.26.0";
   # Upstream's own flake builds from source and pins Go 1.27.0 as a source
   # build, with no binary cache, so using it would compile Go itself on every
   # bump. These are upstream's release archives, hashes taken from the
@@ -15,11 +15,7 @@ let
   sources = {
     aarch64-darwin = {
       url = "https://github.com/kenn-io/msgvault/releases/download/v${version}/msgvault_${version}_darwin_arm64.tar.gz";
-      hash = "sha256-P3y2wYKKeFt0Hisin31F1Pu9h/xPSVMDL8d+un39tx8=";
-    };
-    x86_64-darwin = {
-      url = "https://github.com/kenn-io/msgvault/releases/download/v${version}/msgvault_${version}_darwin_amd64.tar.gz";
-      hash = "sha256-fXpHoFsxuo9YDsmGhHQSnqTfVr9wV3F3/LkfJK9KMrM=";
+      hash = "sha256-UltranIrUydMyM3Mvw5lg20mld5Q1+ekwJ/JF2kKxOk=";
     };
   };
   source =

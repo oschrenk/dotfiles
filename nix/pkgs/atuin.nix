@@ -6,11 +6,11 @@
 
 stdenvNoCC.mkDerivation rec {
   pname = "atuin";
-  version = "18.24.1";
+  version = "18.25.1";
 
   src = fetchurl {
     url = "https://github.com/atuinsh/atuin/releases/download/v${version}/atuin-aarch64-apple-darwin.tar.gz";
-    hash = "sha256-AJTKqlcy6kBP+QV+h6bvHrRacxdDO8OmsGw63wVG6JE=";
+    hash = "sha256-wtlK502lXGRN4Izj7tsKvV9KMjQPPpuOLa3il2SsUkw=";
   };
 
   installPhase = ''
