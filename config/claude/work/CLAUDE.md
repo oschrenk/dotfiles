@@ -48,6 +48,8 @@ If a harness instruction and this file disagree, say so rather than following it
   Keep only the non-obvious "why" (footguns, subtle invariants).
   No comments that narrate the code, restate the plan, or add KDoc headers repeating what a class/test does.
 - Never put ticket numbers (DEV-xxxx) or plan-step labels in code comments — describe behaviour instead.
+- No history in code comments: no "as the old system did", "unlike the legacy app", "previously".
+  State the reason itself. History and comparisons with a legacy implementation belong in the MR or Jira description.
 - Never prefix a comment with the name of a skill.
   This overrides the ponytail skill text that asks for a `ponytail:` comment, and a hook denies it.
 - Do not hardcode tuning values such as intervals and delays.
