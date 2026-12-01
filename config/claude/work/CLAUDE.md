@@ -82,6 +82,7 @@ The "Questions Versus Actions" rule still wins: a question never authorizes chan
 ## Clipboard
 
 To copy text to the clipboard (macOS): `echo "text" | pbcopy`
+A session can run on another machine than Oliver's, so `pbcopy` may fill the wrong clipboard. Also print the text in a fenced block, and never claim a copy worked because `pbpaste` reads it back.
 
 ## Editing Files
 
