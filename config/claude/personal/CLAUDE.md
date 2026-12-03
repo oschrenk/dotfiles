@@ -21,6 +21,7 @@
 
 ## 4. Verification Before Done
 - Never mark a task complete without proving it works
+- A red run of the thing you changed blocks done, whatever its cause. Read the failure message before you call it unrelated, and offer the fix, not the close
 - Diff behavior between main and your changes when relevant
 - Ask yourself: "Would a staff engineer approve this?"
 - Run tests, check logs, demonstrate correctness
@@ -59,6 +60,7 @@ Do not create new task files.
 - Simplicity First: Make every change as simple as possible. Impact minimal code.
 - No Laziness: Find root causes. No temporary fixes. Senior developer standards.
 - Minimal Impact: Only touch what's necessary. No side effects with new bugs.
+- Data Over Branches: When items differ only in data (a repo, a URL, a name), store that data with each item and write one loop. Never write one code branch per item.
 
 # Working Style
 
@@ -136,6 +138,8 @@ When discussing code or speaking to the user:
 9. State your assumptions and any default you chose. Ask only when a requirement is genuinely ambiguous.
 
 10. Finish the current issue. Offer any new issue as a separate task.
+    An issue is finished only when it is committed and closed.
+    Until then, the next action is the open step of the current issue, never the next issue.
 
 11. After a change, report what changed, where (exact file paths), and why.
 After a feature change, add a manual test checklist: what to open, click, enter, and confirm.
