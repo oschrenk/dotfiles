@@ -1,10 +1,11 @@
 # ssh client config. No keys live here: authentication goes through the
 # 1Password agent, so ~/.ssh holds only config and ssh's own known_hosts.
 # Migrated from chezmoi (home/private_dot_ssh/).
-{ lib, ... }:
+{ lib, pkgs, ... }:
 {
   programs.ssh = {
     enable = true;
+    package = pkgs.openssh;
 
     # Without this, home-manager prepends a Host * block of its own legacy
     # defaults, which would add ForwardAgent, Compression, AddKeysToAgent and
@@ -24,6 +25,9 @@
 
         # Don't store hostnames and IPs in known_hosts in cleartext
         HashKnownHosts = true;
+
+        # "^" moves these to the front and keeps the defaults as fallback
+        KexAlgorithms = "^mlkem768x25519-sha256,sntrup761x25519-sha512";
 
         ServerAliveCountMax = 5;
         ServerAliveInterval = 5;
