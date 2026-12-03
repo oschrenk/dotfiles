@@ -30,7 +30,6 @@ in
     (_final: prev: {
       inherit (oschrenk-pkgs.packages.${prev.stdenv.hostPlatform.system})
         gitwatch-rs
-        tlink
         findbar
         go-task
         despacer

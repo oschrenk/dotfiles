@@ -49,8 +49,6 @@
   #   services/Aerospace.lua  bare `aerospace`  (/run/current-system/sw/bin)
   #   services/Focus.lua      bare `mission`    (per-user profile)
   #   services/Mission.lua    bare `mission`
-  #   items/Project.lua       bare `mission`
-  # Sessionizer.lua and its tlink call use absolute paths and don't need this.
   launchd.agents.sketchybar.config.EnvironmentVariables = {
     PATH = "/etc/profiles/per-user/${config.home.username}/bin:/run/current-system/sw/bin:/nix/var/nix/profiles/default/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin";
   };

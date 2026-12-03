@@ -53,7 +53,6 @@
     ./starship.nix
     ./stylua.nix
     ./ticker.nix
-    ./tlink.nix
     ./tmignore.nix
     ./tmux.nix
     ./vale.nix
