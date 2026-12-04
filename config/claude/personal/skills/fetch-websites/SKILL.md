@@ -26,20 +26,24 @@ lightpanda fetch --dump markdown '<URL>'
 
 ## Stripping Unnecessary Content
 
-Use `--strip_mode` to remove noise from the output:
+Use `--strip-mode` to remove noise from the output. Pass it several times to combine values:
 
-| Mode | Removes |
-|------|---------|
-| `js` | Scripts and script preloads |
-| `css` | Styles and stylesheets |
-| `ui` | Images, pictures, video, CSS, SVG |
-| `full` | All of the above (js + ui + css) |
+| Value | Removes |
+|-------|---------|
+| `js` | Script and `link[as=script, rel=preload]` |
+| `css` | Style and `link[rel=stylesheet]` |
+| `ui` | img, picture, video, CSS and SVG |
+| `invisible` | Best-effort hidden elements (`display:none`, `<template>`) |
+| `shell` | Page chrome by markup: nav, aside, dialog, page header and footer |
+| `clutter` | Reader-mode heuristic: keeps only the main content |
 
-For most use cases, strip everything:
+There is no `full` value. To strip everything, name the groups:
 
 ```bash
-lightpanda fetch --dump markdown --strip_mode full '<URL>'
+lightpanda fetch --dump markdown --strip-mode js --strip-mode css --strip-mode ui '<URL>'
 ```
+
+Add `--strip-mode shell` when a template site (Shopify, WordPress) repeats its navigation menu many times.
 
 ## Wait Strategies
 
@@ -59,13 +63,13 @@ lightpanda fetch --dump markdown --wait_ms 10000 '<URL>'
 
 ## Workflow
 
-1. Run `lightpanda fetch --dump markdown --strip_mode full '<URL>'` via Bash
+1. Run `lightpanda fetch --dump markdown --strip-mode js --strip-mode css --strip-mode ui '<URL>'` via Bash
 2. The output is the rendered page content in markdown
 3. Process the content as needed for the user's task
 
 ## Notes
 
 - Lightpanda renders JavaScript, so it works with SPAs, React apps, and dynamically loaded content
-- Use `--strip_mode full` by default to keep output clean and concise
-- If the output is too large, consider using `--strip_mode` options or processing specific sections
+- Strip `js`, `css` and `ui` by default to keep output clean and concise
+- If the output is too large, add `--strip-mode shell` or `--strip-mode clutter`, or use `--dump-selector` and `--dump-max-bytes`
 - For pages behind authentication, lightpanda won't help — use specialized MCP tools instead
