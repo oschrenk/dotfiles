@@ -90,8 +90,8 @@ slack cancel Q0BQ07ECBN2  # looks up the id's channel, then deletes it
 
 ## Sending to a person
 
-Colleagues live in `~/Projects/timewax/orchestrator/team.json` (infuse manages it, not git): an
-array with one object per person holding `real.name`, `email.work`, `jira.id`, `lific.handle`,
+Colleagues live in `~/Projects/timewax/orchestrator/company.json` (infuse manages it, not git) under
+`.people`: an array with one object per person holding `real.name`, `email.work`, `jira.id`, `lific.handle`,
 `gitlab.username`, `slack.{handle,url,id}` and, when known, `real.pronouns`.
 
 - **DM:** pass the `D…` id at the end of `slack.url` to `-c`.
@@ -99,11 +99,11 @@ array with one object per person holding `real.name`, `email.work`, `jira.id`, `
   does not ping anyone.
 
 ```fish
-jq -r --arg q danny '.[]
+jq -r --arg q danny '.people[]
   | select([.real.name, .slack.handle, .gitlab.username, .lific.handle]
-           | map(ascii_downcase) | any(contains($q)))
-  | [.real.name, .slack.id, (.slack.url | split("/") | last)] | @tsv' \
-  ~/Projects/timewax/orchestrator/team.json
+           | map(. // "" | ascii_downcase) | any(contains($q)))
+  | [.real.name, .slack.id, (.slack.url // "" | split("/") | last)] | @tsv' \
+  ~/Projects/timewax/orchestrator/company.json
 ```
 
 - Use the match only when exactly one person matches; otherwise ask.
