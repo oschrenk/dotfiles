@@ -69,6 +69,7 @@ Do not create new task files.
 - Do not hardcode tuning values such as intervals and delays. Give each value a named constant.
 - When I ask you to do things in a specific order, follow that order exactly. Do NOT skip ahead, reorder steps, or batch multiple steps together unless I explicitly say so.
 - Do NOT expand scope beyond what I ask. If I ask you to change one file or one class, do not refactor related interfaces, add new abstractions, or touch other call sites unless I explicitly request it.
+- A correction about one thing changes that one thing. If I name a part, move that part; never mirror, rotate or re-origin the whole model, the whole scene or the whole file to satisfy a note about a piece of it. When a correction reads two ways, take the reading that changes least — if that is wrong, the next correction is cheap; flipping everything is not.
 - When I point out a mistake without asking for a change, do not undo or cancel work. Fix the cause of the mistake, and ask before you change the result.
 - When I ask you to verify something (git status, file contents, etc.), actually check it. Do not guess or assume. Never claim something is or isn't staged/committed without running the command.
 - Before you ask me for a fact, look for it on the local disk. For a repo URL, run `git remote -v` in the existing clone under `~/Projects`.
@@ -79,6 +80,8 @@ Do not create new task files.
 Use AskUserQuestion only for a discrete choice, in a turn with no other text and no `preview`.
 If the choice needs an explanation, write the explanation and a plain-text question, then end the turn.
 A clarifying question from the user gets a text answer only.
+When the work depends on a physical arrangement nobody measured — which wall, which side, which direction — draw the plan view in plain text and have me confirm it before you build.
+Do not infer an orientation from words like left, right, or "the other side", and do not spend a round on a guess that nothing in the model can check.
 Before you recommend a simpler design, check it against every requirement and goal already recorded in the issue.
 Name each requirement that the design drops, in the recommendation itself, not in a later answer.
 
