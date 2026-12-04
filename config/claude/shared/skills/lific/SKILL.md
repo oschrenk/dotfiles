@@ -32,6 +32,12 @@ Do not derive the new key from the number alone, because numbering can differ be
 Search the project for existing coverage first.
 Extend an existing issue rather than filing a second one.
 
+While Oliver is still shaping one thing, every round belongs to the issue that holds it.
+A design he is looking at and reacting to is one piece of work, however many rounds it takes.
+Record each round as a comment on that issue, or edit its plan and its Definition of Done, and keep it `active`.
+Do not open a second issue for a change he asked for to the same thing.
+A second issue is for work that stands on its own and could ship without this one.
+
 File the issue in a module when the project has modules.
 Do not create a module unless Oliver asks.
 
@@ -57,9 +63,13 @@ It will guess, and the guess will look confident.
 - **Scope** what this issue will not touch, especially the adjacent things that seem to belong
 - **Consumers** everything that calls, imports or reads the thing being changed, found by a search that is quoted here
 - **Baseline** the current behaviour, recorded before the work
-- **Open** each fork that would change the approach, decided here or marked to ask about first
+- **Open** each fork that would change the approach, decided here or marked to ask about first. Decide a fork only from Oliver's words or a research result. Do not invent defaults to make an issue look ready
 - **Undo** how to get back, and anything that cannot be undone
 ```
+
+The Goal is what Oliver asked for, not your recommendation.
+Never put the thing he asked for under Scope.
+If your design cannot deliver it, say so and ask before you create the issue.
 
 An issue is ready only when it has both a Definition of Ready and a Definition of Done.
 The Definition of Ready must also hold the result of every research and verification step it needs.
@@ -121,7 +131,9 @@ Ask before editing one.
 
 ## Closing
 
-Close as `done` only after you ran every Definition of Done check and looked at the output.
+Close as `done` only after you ran every Definition of Done check and looked at the output, and only once Oliver has said the result is what he wanted.
+Passing checks is not the same as a finished piece of work: closing an issue while he is still reacting to the thing forces the next round into a new issue, which is wrong.
+When he is iterating, leave it `active` and report the checks in a comment.
 Pass the commands and their results as `evidence` on the same `update_issue` call.
 Where you can, falsify the checks that carry the result.
 Undo the change and confirm that the check fails, then restore the change.
