@@ -41,6 +41,37 @@
     '';
   };
 
+  home-manager.users.${config.my.personal.username} =
+    { config, ... }:
+    let
+      rexBin = "${config.home.homeDirectory}/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS";
+      maxbookRex = "olivers-maxbook-rex.tail1b5360.ts.net";
+    in
+    {
+      launchd.agents.rex-forward-agent = {
+        enable = true;
+        config = {
+          ProgramArguments = [
+            "${rexBin}/rex"
+            "-S"
+            maxbookRex
+            "--autostart=false"
+            "do"
+            "${config.home.homeDirectory}/.config/rex/forward-agent.lua"
+            "--all"
+          ];
+          EnvironmentVariables = {
+            PATH = "${rexBin}:/usr/bin:/bin";
+            REX_FORWARD_SERVER = maxbookRex;
+          };
+          RunAtLoad = true;
+          KeepAlive = true;
+          StandardOutPath = "${config.home.homeDirectory}/Library/Logs/rex-forward-agent.log";
+          StandardErrorPath = "${config.home.homeDirectory}/Library/Logs/rex-forward-agent.log";
+        };
+      };
+    };
+
   # AirBook-specific apps go here.
   homebrew.casks = [
     "affinity" # design (v3, free)
