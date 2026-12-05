@@ -27,6 +27,8 @@
       EnvironmentVariables.PATH = "/etc/profiles/per-user/${config.home.username}/bin:/usr/bin:/bin";
       RunAtLoad = true;
       KeepAlive = true;
+      StandardOutPath = "${config.home.homeDirectory}/Library/Logs/rex-bridge.log";
+      StandardErrorPath = "${config.home.homeDirectory}/Library/Logs/rex-bridge.log";
     };
   };
 }
