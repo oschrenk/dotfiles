@@ -5,11 +5,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1787626650,
-        "narHash": "sha256-qjs37W6pyP3vLLD8RS7zTRZeTQ++ZxFwxXLpJSMjLpM=",
+        "lastModified": 1796508419,
+        "narHash": "sha256-h2gil8zSqsY+bGHvg13YIjklYLjkgbgv+MVXNcGIzUo=",
         "owner": "oschrenk",
         "repo": "arbol",
-        "rev": "2c22335a922507bedb8378b6d7fc8eff1f7e8713",
+        "rev": "eb9bcaf4d5fec632663f0a2b1405104c30dd7da8",
         "type": "github"
       },
       "original": {
