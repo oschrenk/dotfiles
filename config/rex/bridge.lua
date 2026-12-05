@@ -33,10 +33,10 @@ local function publish()
       rex.call("session.attach", { session_id = session.session_id })
       attached[session.session_id] = true
     end
-    local view = rex.call("session.view", { session_id = session.session_id })
+    local view = rex.call("session.view", { session_id = session.session_id }) or {}
     local tabs = {}
     local waiting = false
-    for _, window in ipairs(view.windows) do
+    for _, window in ipairs(view.windows or {}) do
       local tab_waiting = is_waiting(session.session_id, window)
       waiting = waiting or tab_waiting
       tabs[#tabs + 1] = { id = window.window_id, label = window.label, waiting = tab_waiting }
