@@ -96,6 +96,17 @@ in
         esac
       '';
 
+      # fish.nix overrides SSH_AUTH_SOCK; keep the Rex terminal's own
+      programs.fish.loginShellInit = lib.mkMerge [
+        (lib.mkBefore "set -q REX_BLOCK; and set -g rex_ssh_auth_sock $SSH_AUTH_SOCK")
+        (lib.mkAfter "set -q rex_ssh_auth_sock; and set -x SSH_AUTH_SOCK $rex_ssh_auth_sock")
+      ];
+
+      programs.ssh.settings.rex-agent = lib.hm.dag.entryBefore [ "airbook-agent" ] {
+        header = ''Match exec "/bin/sh -c 'case $SSH_AUTH_SOCK in */rex/agent/*) exec /usr/bin/ssh-add -l >/dev/null 2>&1;; esac; exit 1'"'';
+        IdentityAgent = "SSH_AUTH_SOCK";
+      };
+
       # Before Host *: ssh keeps the first IdentityAgent it reads.
       programs.ssh.settings.airbook-agent = lib.hm.dag.entryBefore [ "*" ] {
         header = ''Match exec "SSH_AUTH_SOCK=%d/${airbookAgent} /usr/bin/ssh-add -l >/dev/null 2>&1"'';
@@ -104,6 +115,9 @@ in
 
       # op-ssh-sign only uses a forwarded agent when SSH_TTY is set, which Rex sessions lack.
       programs.git.signing.signer = lib.mkForce "${pkgs.writeShellScript "git-ssh-sign" ''
+        case "$SSH_AUTH_SOCK" in
+          */rex/agent/*) /usr/bin/ssh-add -l >/dev/null 2>&1 && exec /usr/bin/ssh-keygen "$@" ;;
+        esac
         sock="$HOME/${airbookAgent}"
         if SSH_AUTH_SOCK="$sock" /usr/bin/ssh-add -l >/dev/null 2>&1; then
           SSH_AUTH_SOCK="$sock" exec /usr/bin/ssh-keygen "$@"
