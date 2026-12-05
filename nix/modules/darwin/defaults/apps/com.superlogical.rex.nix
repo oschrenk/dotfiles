@@ -12,6 +12,7 @@
       "rex.client.remoteControl" = true;
       "rex.agents.names-sessions" = false;
 
+      "Workspace.sshAgentChoice" = "1password";
       "Workspace.appIconVisibility" = "dockOnly";
       "Workspace.paneDensity" = "compact";
       "Workspace.tabStyle" = "vertical";
