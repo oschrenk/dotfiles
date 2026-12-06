@@ -544,8 +544,9 @@ in
   # post-merge, pre-push) and this repo tracks LFS objects, so dropping them
   # would corrupt checkouts quietly rather than loudly.
   #
-  # Hence: one dispatcher per hook name git-lfs claims, plus commit-msg, which
-  # is the one that carries logic of its own.
+  # Hence: one dispatcher per hook name git-lfs claims, one for pre-commit so a
+  # repo can run its own checks, plus commit-msg, which is the one that carries
+  # logic of its own.
   home.file =
     let
       # Re-exec the repo-local hook of the same name, if there is one. Uses
@@ -573,6 +574,7 @@ in
         "post-checkout"
         "post-commit"
         "post-merge"
+        "pre-commit"
         "pre-push"
       ])
       ++ [
