@@ -32,11 +32,11 @@ Do not derive the new key from the number alone, because numbering can differ be
 Search the project for existing coverage first.
 Extend an existing issue rather than filing a second one.
 
-While Oliver is still shaping one thing, every round belongs to the issue that holds it.
+Each round of shaping one thing belongs to the issue that holds it.
 A design he is looking at and reacting to is one piece of work, however many rounds it takes.
 Record each round as a comment on that issue, or edit its plan and its Definition of Done, and keep it `active`.
 Do not open a second issue for a change he asked for to the same thing.
-A second issue is for work that stands on its own and could ship without this one.
+A second issue is for separate work that you can finish and release without this one.
 
 File the issue in a module when the project has modules.
 Do not create a module unless Oliver asks.
@@ -110,7 +110,7 @@ Use the priority that Oliver asked for, and `none` when the request names no pri
 
 ## Blockers and Waits
 
-A hard prerequisite is `link_issues(source=<prerequisite>, target=<issue>, relation_type='blocks')`.
+A hard prerequisite is a `blocks` link from the prerequisite to the issue.
 Something merely worth reading first is a sentence in the description, or `relates_to`.
 Lific derives blocked from open blockers, so do not write it into the description.
 
@@ -119,21 +119,21 @@ A rebuild that needs Full Disk Access is one example, and a web action in an acc
 
 ## Large Work
 
-Work too big for one commit becomes a plan with `create_plan`.
-Each step that is its own change mirrors an issue, and each such issue has its own Definition of Done.
+Work too big for one commit becomes a plan.
+Each step that is its own change mirrors an issue with its own Definition of Done.
 Give the plan an `anchor_issue` when one issue holds the reasoning.
-
-## Editing
-
-Use `edit_issue` for small changes, and `update_issue` with `expected_seq` for a full rewrite.
-A `done` or `cancelled` issue is the record of what happened.
-Ask before editing one.
 
 ## Closing
 
-Close as `done` only after you ran every Definition of Done check and looked at the output, and only once Oliver has said the result is what he wanted.
-Passing checks is not the same as a finished piece of work: closing an issue while he is still reacting to the thing forces the next round into a new issue, which is wrong.
+A `done` or `cancelled` issue is the record of what happened.
+Ask before editing one.
+
+Close as `done` only after you ran every Definition of Done check and looked at the output.
+Close it only once Oliver has said the result is what he wanted.
+Passing checks is not the same as a finished piece of work.
+Closing an issue while he is still reacting to it forces the next round into a new issue.
 When he is iterating, leave it `active` and report the checks in a comment.
+
 Pass the commands and their results as `evidence` on the same `update_issue` call.
 Where you can, falsify the checks that carry the result.
 Undo the change and confirm that the check fails, then restore the change.
