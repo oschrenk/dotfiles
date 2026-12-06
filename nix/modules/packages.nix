@@ -27,13 +27,14 @@ in
     ];
 
   nixpkgs.overlays = [
-    (_final: prev: {
+    (final: prev: {
       inherit (oschrenk-pkgs.packages.${prev.stdenv.hostPlatform.system})
         gitwatch-rs
         findbar
         go-task
         despacer
         sketchybar-toggle
+        lific
         ;
       # cottage not in nixpkgs; upstream ships a prebuilt darwin binary
       cottage = prev.callPackage ../pkgs/cottage.nix { };
@@ -45,8 +46,8 @@ in
       # msgvault not in nixpkgs; upstream ships prebuilt darwin archives, and
       # its own flake would build Go 1.27 from source
       msgvault = prev.callPackage ../pkgs/msgvault.nix { };
-      # lific's server runs elsewhere; this is only the MCP headersHelper
-      lific = prev.callPackage ../pkgs/lific.nix { };
+      lific-mcp-headers = prev.callPackage ../pkgs/lific.nix { };
+      lific-mcp = final.callPackage ../pkgs/lific-mcp.nix { };
       # tmignore-rs not in nixpkgs; upstream ships prebuilt darwin archives
       tmignore-rs = prev.callPackage ../pkgs/tmignore-rs.nix { };
       # upstream plistwatch prints no int or float values; the grazij fork does
@@ -93,6 +94,8 @@ in
       kmp-lsp
       lua-language-server # lua, lsp
       lific
+      lific-mcp
+      lific-mcp-headers
       mdq
       minisign
       msgvault
