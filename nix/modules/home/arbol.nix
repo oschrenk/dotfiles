@@ -21,6 +21,10 @@
           "git@github.com:oschrenk/kessel.git"
         ];
 
+        control = [
+          "git@github.com:oschrenk/flight.git"
+        ];
+
         documents = [
           "git@github.com:oschrenk/routines.git"
           "git@github.com:oschrenk/espanol.git"
