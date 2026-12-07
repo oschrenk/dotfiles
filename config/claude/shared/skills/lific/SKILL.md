@@ -38,6 +38,11 @@ Record each round as a comment on that issue, or edit its plan and its Definitio
 Do not open a second issue for a change he asked for to the same thing.
 A second issue is for separate work that you can finish and release without this one.
 
+A decision and the change it decides are one issue.
+Record the decision in the Definition of Ready, then build in the same issue, and close it when the build passes its Definition of Done.
+Do not close a research or discussion issue and file the build as a new one.
+When the build is several separate changes, make a plan with the decision issue as `anchor_issue` and one mirrored issue per change.
+
 File the issue in a module when the project has modules.
 Do not create a module unless Oliver asks.
 
