@@ -19,6 +19,7 @@
           "git@github.com:oschrenk/devil.git"
           "git@github.com:oschrenk/Focus.git"
           "git@github.com:oschrenk/kessel.git"
+          "git@github.com:oschrenk/tail.git"
         ];
 
         control = [
