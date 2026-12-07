@@ -549,10 +549,10 @@ in
   home.file =
     let
       # Re-exec the repo-local hook of the same name, if there is one. Uses
-      # --git-dir rather than --git-path hooks, because --git-path honours
+      # --git-common-dir rather than --git-path hooks, because --git-path honours
       # core.hooksPath and would point back at this directory forever.
       dispatch = ''
-        localHook="$(git rev-parse --git-dir)/hooks/$(basename "$0")"
+        localHook="$(git rev-parse --git-common-dir)/hooks/$(basename "$0")"
         if [ -x "$localHook" ]; then
           "$localHook" "$@" || exit $?
         fi
