@@ -22,6 +22,7 @@
         ];
 
         control = [
+          "git@github.com:oschrenk/capcom.git"
           "git@github.com:oschrenk/flight.git"
         ];
 
