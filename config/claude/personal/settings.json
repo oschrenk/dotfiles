@@ -179,9 +179,15 @@
     }
   },
   "alwaysThinkingEnabled": true,
+  "modelSettings": {
+    "claude-opus-5": {
+      "effortLevel": "xhigh"
+    }
+  },
   "tui": "fullscreen",
   "theme": "auto",
   "verbose": false,
+  "switchModelsOnFlag": true,
   "includePatterns": [
     "**/*"
   ],
