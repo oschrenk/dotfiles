@@ -4,7 +4,12 @@
   osConfig,
   ...
 }:
+let
+  rexCliDir = "${config.home.homeDirectory}/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS";
+in
 {
+  home.sessionPath = [ rexCliDir ];
+
   home.file.".config/rex".source =
     config.lib.file.mkOutOfStoreSymlink "${osConfig.my.host.dotfiles}/config/rex";
 
@@ -18,7 +23,7 @@
     enable = true;
     config = {
       ProgramArguments = [
-        "${config.home.homeDirectory}/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex"
+        "${rexCliDir}/rex"
         "--autostart=false"
         "do"
         "${config.home.homeDirectory}/.config/rex/bridge.lua"
