@@ -100,7 +100,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/usr/bin/timeout 1 /bin/sh -c 'sketchybar --trigger ai_agent_waiting SESSION_ID=$(tmux display-message -p \"#{session_id}\") WINDOW_ID=$(tmux display-message -p \"#{window_id}\")' || true"
+            "command": "/usr/bin/timeout 1 sketchybar --trigger ai_agent_waiting || true"
           }
         ]
       },
@@ -120,7 +120,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/usr/bin/timeout 1 /bin/sh -c 'sketchybar --trigger ai_agent_done SESSION_ID=$(tmux display-message -p \"#{session_id}\") WINDOW_ID=$(tmux display-message -p \"#{window_id}\")' || true"
+            "command": "/usr/bin/timeout 1 sketchybar --trigger ai_agent_done || true"
           }
         ]
       },
@@ -140,7 +140,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/usr/bin/timeout 1 /bin/sh -c 'sketchybar --trigger ai_agent_done SESSION_ID=$(tmux display-message -p \"#{session_id}\") WINDOW_ID=$(tmux display-message -p \"#{window_id}\")' || true"
+            "command": "/usr/bin/timeout 1 sketchybar --trigger ai_agent_done || true"
           }
         ]
       }
