@@ -139,11 +139,11 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1796679663,
-        "narHash": "sha256-W1qPoo2fncDQNmGDe5+XJy80/Upu71HY9rkKXbK4Iww=",
+        "lastModified": 1796682017,
+        "narHash": "sha256-0o1Jajvm8NY1TUa1nxFiYy4NOAL5I4ofdTGO1jyOO0w=",
         "owner": "oschrenk",
         "repo": "infuse",
-        "rev": "4d6afc82042984b3b3d48ba6fc7b5f6c3a6b05fa",
+        "rev": "eec631738cb5e85e4ef4ad2bff1156c084f8fd9d",
         "type": "github"
       },
       "original": {
