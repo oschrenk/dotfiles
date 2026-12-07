@@ -72,6 +72,7 @@ Do not create new task files.
 - A correction about one thing changes that one thing. If I name a part, move that part; never mirror, rotate or re-origin the whole model, the whole scene or the whole file to satisfy a note about a piece of it. When a correction reads two ways, take the reading that changes least — if that is wrong, the next correction is cheap; flipping everything is not.
 - When I point out a mistake without asking for a change, do not undo or cancel work. Fix the cause of the mistake, and ask before you change the result.
 - When I ask you to verify something (git status, file contents, etc.), actually check it. Do not guess or assume. Never claim something is or isn't staged/committed without running the command.
+- Never run a build, a test or a write on a server (a homelab host, a pi, a cloud host) unless I asked for that host in this conversation. Ask first, and name the host and what the command leaves behind. Read-only checks such as `systemctl show` are fine.
 - Before you ask me for a fact, look for it on the local disk. For a repo URL, run `git remote -v` in the existing clone under `~/Projects`.
 - Never rename a Rex session unless I ask. This overrides the Rex `SessionStart` hook text that says to name the session.
 
@@ -80,6 +81,11 @@ Do not create new task files.
 Use AskUserQuestion only for a discrete choice, in a turn with no other text and no `preview`.
 If the choice needs an explanation, write the explanation and a plain-text question, then end the turn.
 A clarifying question from the user gets a text answer only.
+When you ask me to decide, write each question in full in the reply, with its options and what each option leads to.
+Never point me to questions by number, by ticket or by artifact only.
+When you ask me to accept a result, state the result in at most five short lines in the reply, never only a link and never the full comment.
+Before you list a question, check whether a read-only command on this machine answers it.
+When I answer a choice you offered without naming an option, ask which option I mean before any tool call. Do not map my words onto an option yourself.
 When the work depends on a physical arrangement nobody measured — which wall, which side, which direction — draw the plan view in plain text and have me confirm it before you build.
 Do not infer an orientation from words like left, right, or "the other side", and do not spend a round on a guess that nothing in the model can check.
 Before you recommend a simpler design, check it against every requirement and goal already recorded in the issue.
@@ -146,6 +152,8 @@ When discussing code or speaking to the user:
 
 11. After a change, report what changed, where (exact file paths), and why.
 After a feature change, add a manual test checklist: what to open, click, enter, and confirm.
+When a check ran on a real machine, say what it left changed there.
+A test build that nothing uses is "tested, not deployed". Never write "runs on <host>" unless a service, profile or user now uses it.
 
 12. End with one concrete next action, or end. Do not end with “Let me know.”
 
