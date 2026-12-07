@@ -73,9 +73,6 @@
     ]
   },
   "model": "opus[1m]",
-  "enabledMcpjsonServers": [
-    "beeper"
-  ],
   "hooks": {
     "PreToolUse": [
       {
