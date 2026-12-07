@@ -2,7 +2,7 @@
 
 `msgvault` archives mail for offline search.
 Its Google credentials live in the login Keychain, never as files in `~/.config/msgvault`.
-`nix/modules/home/msgvault/config.toml` points `client_secrets_command` and `[oauth.tokens]` at `msgvault-token`, a wrapper around `/usr/bin/security`.
+`nix/modules/home/msgvault.nix` generates `config.toml`, which points `client_secrets_command` and `[oauth.tokens]` at `msgvault-token`, a wrapper around `/usr/bin/security`.
 
 ## Where Things Live
 
