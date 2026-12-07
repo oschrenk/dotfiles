@@ -35,6 +35,7 @@ in
         despacer
         sketchybar-toggle
         lific
+        beeper-cli
         ;
       # cottage not in nixpkgs; upstream ships a prebuilt darwin binary
       cottage = prev.callPackage ../pkgs/cottage.nix { };
@@ -71,6 +72,7 @@ in
     ++ (with pkgs; [
       _1password-cli
       aerospace
+      beeper-cli # chat, official Beeper CLI
       blueutil
       coursier # jvm, scala, artifact fetching
       croc # cryptography, secure data transfer
