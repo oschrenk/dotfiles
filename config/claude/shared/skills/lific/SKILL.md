@@ -65,7 +65,7 @@ It will guess, and the guess will look confident.
 - **Scope** what this issue will not touch, especially the adjacent things that seem to belong
 - **Consumers** everything that calls, imports or reads the thing being changed, found by a search that is quoted here
 - **Baseline** the current behaviour, recorded before the work
-- **Open** each fork that would change the approach, decided here or marked to ask about first. Decide a fork only from Oliver's words or a research result. Do not invent defaults to make an issue look ready
+- **Open** each fork that would change the approach, decided here or marked to ask about first. Decide a fork only from Oliver's words or a research result. Do not invent defaults to make an issue look ready. Write each open fork as a full question with its options, and say what each option leads to
 - **Undo** how to get back, and anything that cannot be undone
 ```
 
@@ -77,6 +77,8 @@ An issue is ready only when it has both a Definition of Ready and a Definition o
 The Definition of Ready must also hold the result of every research and verification step it needs.
 Record each fact you checked, each command you ran with its output, and each answer to an open question.
 A step that says "find out" or "check" without a result keeps the issue in `backlog`.
+A duplicate search in another repository covers its open and closed pull requests as well as its issues, because a fix often arrives as a PR with no issue.
+Write the step that way in the Plan, so the agent that runs it does not search issues alone.
 
 ### Plan
 
@@ -131,6 +133,7 @@ A `done` or `cancelled` issue is the record of what happened.
 Ask before editing one.
 
 Close as `done` only after you ran every Definition of Done check and looked at the output.
+Tick every Plan item before you set `done`.
 Close it only once Oliver has said the result is what he wanted.
 Passing checks is not the same as a finished piece of work.
 Closing an issue while he is still reacting to it forces the next round into a new issue.
