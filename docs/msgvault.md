@@ -62,6 +62,19 @@ These warnings appear, and none of them blocks use:
 - Remove the client secret: `security delete-generic-password -s msgvault-client-secret -a google`
 - Revoke the grant: <https://myaccount.google.com/permissions>
 
+## Scheduled Sync
+
+`my.msgvault.scheduler.enable` in a host file turns on a daily sync of the personal Gmail account.
+The AirBook turns it on in `nix/hosts/airbook.nix`.
+The option adds three things to that host:
+
+- an `[[accounts]]` entry with `schedule` (default `0 20 * * *`, local time)
+- `[server] daemon_auto_start = false` and `daemon_auto_restart = "never"`, so CLI commands use the supervised daemon and never start their own
+- the launchd agent `msgvault`, which runs `msgvault serve` with `MSGVAULT_HOME` set and logs to `~/Library/Logs/msgvault.log`
+
+Stop a running daemon with `msgvault daemon stop` before the first `task nix:switch:local` with the option, so the agent's `msgvault serve` is the only daemon that writes the archive.
+Check a sync with `msgvault list-accounts --json` (`last_sync`).
+
 ## Moving the Archive to Another Mac
 
 Use msgvault's backup, not a raw copy of `~/.config/msgvault`.

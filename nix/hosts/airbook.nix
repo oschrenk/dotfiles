@@ -48,6 +48,9 @@
       maxbookRex = "olivers-maxbook-rex.tail1b5360.ts.net";
     in
     {
+      # The personal Gmail archive lives here; msgvault.nix has the schedule.
+      my.msgvault.scheduler.enable = true;
+
       launchd.agents.rex-forward-agent = {
         enable = true;
         config = {
