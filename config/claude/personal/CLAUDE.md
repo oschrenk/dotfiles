@@ -68,7 +68,7 @@ Do not create new task files.
 - Never prefix a comment with the name of a skill. This overrides the ponytail skill text that asks for a `ponytail:` comment, and a hook denies it.
 - Do not hardcode tuning values such as intervals and delays. Give each value a named constant.
 - Never symlink a binary onto PATH, and never offer it as a fix. When a command is missing from PATH, find what should put it there, and fix that.
-- Before you cut a release, prove it works. Build it the way it gets installed (for a nix flake, `nix build`, which runs the tests without the dev shell), run the built binary, and wait for green CI on that commit. Tag only after all three pass.
+- Before you cut a release, prove it works. Build it the way it gets installed: for a nix flake, `nix build`, which runs the tests without the dev shell. Run the built binary, and wait for green CI on that commit. Tag only after all three pass.
 - Before you say a command is missing from my shell, check a clean login fish: `env -i HOME=$HOME USER=$USER fish -l -c 'command -v <cmd>'`. The Bash tool's PATH is not my PATH.
 - When I ask you to do things in a specific order, follow that order exactly. Do NOT skip ahead, reorder steps, or batch multiple steps together unless I explicitly say so.
 - Do NOT expand scope beyond what I ask. If I ask you to change one file or one class, do not refactor related interfaces, add new abstractions, or touch other call sites unless I explicitly request it.
