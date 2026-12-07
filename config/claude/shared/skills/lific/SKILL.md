@@ -45,6 +45,8 @@ Do not create a module unless Oliver asks.
 
 State the goal in the first paragraph, before any plan.
 Put tools, binaries, commands, paths, filenames, config keys and task-runner targets in backticks, in the title as much as in the body.
+Before you name a task-runner target, find it in the repository's `taskfile.yml`.
+Never copy a target from another issue, because older issues name targets that the repository has renamed since.
 
 An issue needs a completion condition.
 A standing index of everything not yet done is not an issue, so enumerate a finite set and finish it.
