@@ -34,6 +34,10 @@ tasks:
     # silently falls back to the Lua matcher.
     cmds:
       - scripts/build-blink-fuzzy.sh
+  setup:
+    desc: Set the repo-local git config on this clone (run once per Mac)
+    cmds:
+      - git config --local merge.ff only
   bootstrap:infuse:
     desc: Clone the infuse data repo (run once, after 1Password is set up)
     cmds:
