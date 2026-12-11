@@ -123,7 +123,7 @@
           "git@github.com:oschrenk/mission.git"
           "git@github.com:oschrenk/mother.git"
           "git@github.com:oschrenk/nightshift.swift.git"
-          "git@github.com:oschrenk/orchard.swift.git"
+          "git@github.com:oschrenk/orchard.git"
           "git@github.com:oschrenk/plan.swift.git"
           "git@github.com:oschrenk/pomodoro.git"
           "git@github.com:oschrenk/sessionizer.git"
