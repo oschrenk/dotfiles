@@ -104,6 +104,8 @@ Name each requirement that the design drops, in the recommendation itself, not i
   Write the message to a file named `COMMIT_EDITMSG` (vale lints only that name; "0 files" means it checked nothing), lint it, then commit with `--file`.
 - Never pass `-c commit.gpgsign=...` on a commit.
   Signing is configured in git, and overriding it per-invocation substitutes my judgement for a setting already made.
+- Make every commit and merge with porcelain commands (`git commit`, `git merge`) in a checkout of the target branch. Never use `git commit-tree`.
+- "Squash, force push, merge" refers to the work branch, not to `main`.
 
 # Markdown Formatting
 
