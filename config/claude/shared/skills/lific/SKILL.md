@@ -33,19 +33,19 @@ Search the project for existing coverage first.
 Extend an existing issue rather than filing a second one.
 
 Each round of shaping one thing belongs to the issue that holds it.
-A design he is looking at and reacting to is one piece of work, however many rounds it takes.
+A design the user is looking at and reacting to is one piece of work, however many rounds it takes.
 Record each round as a comment on that issue, or edit its plan and its Definition of Done, and keep it `active`.
-Do not open a second issue for a change he asked for to the same thing.
+Do not open a second issue for a change the user asked for to the same thing.
 A second issue is for separate work that you can finish and release without this one.
 
 A decision and the change it decides are one issue.
 Record the decision in the Definition of Ready, then build in the same issue, and close it when the build passes its Definition of Done.
-A decision comment quotes only what Oliver said. Put any default of yours on a separate line marked as yours, or ask first.
+A decision comment quotes only what the user said. Put any default of yours on a separate line marked as yours, or ask first.
 Do not close a research or discussion issue and file the build as a new one.
 When the build is several separate changes, make a plan with the decision issue as `anchor_issue` and one mirrored issue per change.
 
 File the issue in a module when the project has modules.
-Do not create a module unless Oliver asks.
+Do not create a module unless the user asks.
 
 ## Writing the Description
 
@@ -71,12 +71,12 @@ It will guess, and the guess will look confident.
 - **Scope** what this issue will not touch, especially the adjacent things that seem to belong
 - **Consumers** everything that calls, imports or reads the thing being changed, found by a search that is quoted here
 - **Baseline** the current behaviour, recorded before the work
-- **Open** each fork that would change the approach, decided here or marked to ask about first. Decide a fork only from Oliver's words or a research result. Do not invent defaults to make an issue look ready. Write each open fork as a full question with its options, and say what each option leads to
+- **Open** each fork that would change the approach, decided here or marked to ask about first. Decide a fork only from the user's words or a research result. Do not invent defaults to make an issue look ready. Write each open fork as a full question with its options, and say what each option leads to
 - **Undo** how to get back, and anything that cannot be undone
 ```
 
-The Goal is what Oliver asked for, not your recommendation.
-Never put the thing he asked for under Scope.
+The Goal is what the user asked for, not your recommendation.
+Never put the thing the user asked for under Scope.
 If your design cannot deliver it, say so and ask before you create the issue.
 
 An issue is ready only when it has both a Definition of Ready and a Definition of Done.
@@ -115,7 +115,7 @@ Create an issue as `todo` only when its Definition of Ready holds, and as `backl
 ## Priority
 
 `urgent`, `high`, `medium`, `low` or `none`.
-Use the priority that Oliver asked for, and `none` when the request names no priority.
+Use the priority that the user asked for, and `none` when the request names no priority.
 "Highest priority" means `urgent`.
 
 ## Blockers and Waits
@@ -140,10 +140,10 @@ Ask before editing one.
 
 Close as `done` only after you ran every Definition of Done check and looked at the output.
 Tick every Plan item before you set `done`.
-Close it only once Oliver has said the result is what he wanted.
+Close it only once the user has said the result is what they wanted.
 Passing checks is not the same as a finished piece of work.
-Closing an issue while he is still reacting to it forces the next round into a new issue.
-When he is iterating, leave it `active` and report the checks in a comment.
+Closing an issue while the user is still reacting to it forces the next round into a new issue.
+When the user is iterating, leave it `active` and report the checks in a comment.
 
 Pass the commands and their results as `evidence` on the same `update_issue` call.
 Where you can, falsify the checks that carry the result.
