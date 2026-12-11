@@ -3,13 +3,17 @@
 pre-start = "git -C {{ worktree_path }} submodule update --init --recursive"
 
 [projects."git.timewax.com/timewax/*"]
+pre-switch = "git -C {{ repo_path }} fetch origin"
 pre-start = "~/.local/bin/tw wt overlay {{ worktree_path }} {{ repo }}"
 
 [projects."git.timewax.com/nodejs/*"]
+pre-switch = "git -C {{ repo_path }} fetch origin"
 pre-start = "~/.local/bin/tw wt overlay {{ worktree_path }} {{ repo }}"
 
 [projects."git.timewax.com/python/*"]
+pre-switch = "git -C {{ repo_path }} fetch origin"
 pre-start = "~/.local/bin/tw wt overlay {{ worktree_path }} {{ repo }}"
 
 [projects."git.timewax.com/extjs/*"]
+pre-switch = "git -C {{ repo_path }} fetch origin"
 pre-start = "~/.local/bin/tw wt overlay {{ worktree_path }} {{ repo }}"
