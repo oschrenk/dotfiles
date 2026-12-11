@@ -41,6 +41,7 @@
     ./neovide.nix
     ./nvim.nix
     ./op.nix
+    ./orchard.nix
     ./plan.nix
     ./readline.nix
     ./rex.nix

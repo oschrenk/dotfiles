@@ -37,6 +37,7 @@
     mark.url = "github:oschrenk/mark";
     meter.url = "github:oschrenk/meter";
     mission.url = "github:oschrenk/mission";
+    orchard.url = "github:oschrenk/orchard";
     oschrenk-pkgs.url = "github:oschrenk/pkgs";
     plan.url = "github:oschrenk/plan.swift";
     private.url = "git+ssh://git@github.com/oschrenk/private.nix";

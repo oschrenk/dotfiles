@@ -7,6 +7,7 @@
   mark,
   meter,
   mission,
+  orchard,
   plan,
   sessionizer,
   thaw,
@@ -32,6 +33,7 @@
         mark
         meter
         mission
+        orchard
         plan
         sessionizer
         thaw
