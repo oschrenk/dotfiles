@@ -40,6 +40,7 @@ A second issue is for separate work that you can finish and release without this
 
 A decision and the change it decides are one issue.
 Record the decision in the Definition of Ready, then build in the same issue, and close it when the build passes its Definition of Done.
+A decision comment quotes only what Oliver said. Put any default of yours on a separate line marked as yours, or ask first.
 Do not close a research or discussion issue and file the build as a new one.
 When the build is several separate changes, make a plan with the decision issue as `anchor_issue` and one mirrored issue per change.
 
