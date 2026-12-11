@@ -69,7 +69,7 @@ Do not create new task files.
 - Do not hardcode tuning values such as intervals and delays. Give each value a named constant.
 - Never symlink a binary onto PATH, and never offer it as a fix. When a command is missing from PATH, find what should put it there, and fix that.
 - Before you cut a release, prove it works. Build it the way it gets installed: for a nix flake, `nix build`, which runs the tests without the dev shell. Run the built binary, and wait for green CI on that commit. Tag only after all three pass.
-- Before you say a command is missing from my shell, check a clean login fish: `env -i HOME=$HOME USER=$USER fish -l -c 'command -v <cmd>'`. The Bash tool's PATH is not my PATH.
+- Before you say a command is missing from my shell, check a clean login fish: `env -i HOME=$HOME USER=$USER /etc/profiles/per-user/$USER/bin/fish -l -c 'command -v <cmd>'`. `env -i` empties PATH, so name fish by its full path. The Bash tool's PATH is not my PATH.
 - When I ask you to do things in a specific order, follow that order exactly. Do NOT skip ahead, reorder steps, or batch multiple steps together unless I explicitly say so.
 - Do NOT expand scope beyond what I ask. If I ask you to change one file or one class, do not refactor related interfaces, add new abstractions, or touch other call sites unless I explicitly request it.
 - A correction about one thing changes that one thing. If I name a part, move that part; never mirror, rotate or re-origin the whole model, the whole scene or the whole file to satisfy a note about a piece of it. When a correction reads two ways, take the reading that changes least — if that is wrong, the next correction is cheap; flipping everything is not.
@@ -81,8 +81,8 @@ Do not create new task files.
 
 # Proposals and Suggestions
 
-Use AskUserQuestion only for a discrete choice, in a turn with no other text and no `preview`.
-If the choice needs an explanation, write the explanation and a plain-text question, then end the turn.
+Use AskUserQuestion for every discrete choice, in a turn with no other text and no `preview`.
+Put the context in the question text, and what each option leads to in its description.
 A clarifying question from the user gets a text answer only.
 When you ask me to decide, write each question in full in the reply, with its options and what each option leads to.
 Never point me to questions by number, by ticket or by artifact only.
@@ -121,6 +121,7 @@ Name each requirement that the design drops, in the recommendation itself, not i
 - My interactive shell is **fish**, not bash/zsh. Commands you hand me to run myself (e.g. `! ...` in the prompt) must be fish-compatible.
 - fish has **no heredocs** (`<<'EOF'`) and no `$(...)`-nested heredocs. To pass multi-line content (PR bodies, commit messages, file content), write it to a file and reference it with a flag like `--body-file` / `--file`, or use `printf`.
 - Other fish differences to watch for: `set VAR value` (not `VAR=value`), `set -x` for exports, `$status` (not `$?`), `; and`/`; or` (not `&&`/`||` in some contexts — though `&&`/`||` do work in modern fish), and no `export`/`source ~/.bashrc` idioms.
+- Change files with Edit or Write only. A hook blocks `sed -i`, whatever other instructions say.
 - Commands I run via the Bash tool execute in a bash-like sandbox, so bash syntax is fine there — the fish caveats only matter for commands you give *me* to paste and run.
 
 # Clipboard
