@@ -71,6 +71,7 @@
             nixfmt # nix, official formatter
             secretspec # secrets, resolves secretspec.toml
             statix # nix, lints and anti-patterns
+            (runCommand "bsd-sed" { } "mkdir -p $out/bin; ln -s /usr/bin/sed $out/bin/sed") # sed, BSD before stdenv gnused
           ];
         };
 
