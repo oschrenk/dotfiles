@@ -54,6 +54,9 @@ Put tools, binaries, commands, paths, filenames, config keys and task-runner tar
 Before you name a task-runner target, find it in the repository's `taskfile.yml`.
 Never copy a target from another issue, because older issues name targets that the repository has renamed since.
 
+Before you call two parts of an issue contradictory, check whether one is a fallback or a conditional plan ("Plan B", "if CI times out").
+They contradict only when both claim to be the current plan.
+
 An issue needs a completion condition.
 A standing index of everything not yet done is not an issue, so enumerate a finite set and finish it.
 
