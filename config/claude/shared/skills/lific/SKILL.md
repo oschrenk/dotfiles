@@ -95,6 +95,10 @@ A checklist of bounded steps, in order.
 Every check is a command and the result it must produce.
 Write it before the work starts, not after.
 
+For a change to a host's config, the Definition of Done includes that host running the change.
+A build alone is "tested, not deployed" and never closes the issue.
+Do not put the deploy under Scope; write that each host's deploy waits for the user's approval for that host.
+
 ```markdown
 ## Definition of Done
 
