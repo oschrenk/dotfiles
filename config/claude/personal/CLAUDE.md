@@ -84,6 +84,7 @@ Do not create new task files.
 Use AskUserQuestion for every discrete choice, in a turn with no other text and no `preview`.
 Put the context in the question text, and what each option leads to in its description.
 A clarifying question from the user gets a text answer only.
+A question such as "why can't we just X?" is not a go: answer it, then ask with AskUserQuestion before you act.
 When you ask me to decide, write each question in full in the reply, with its options and what each option leads to.
 Never point me to questions by number, by ticket or by artifact only.
 When you ask me to accept a result, state the result in at most five short lines in the reply, never only a link and never the full comment.
