@@ -53,6 +53,7 @@
     ./sketchybar.nix
     ./starship.nix
     ./stylua.nix
+    ./tail.nix
     ./ticker.nix
     ./tmignore.nix
     ./tmux.nix

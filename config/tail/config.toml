@@ -1,0 +1,88 @@
+[[widget]]
+type = "reminders"
+
+[[widget]]
+type = "spacer"
+
+[[widget]]
+type = "companions"
+header = false
+scale = 0.55
+
+  [[widget.companion]]
+  sprite = "mole"
+  follows = "vpn"
+  click = "run"
+  moods = { connected = "digging", connecting = "peeking", down = "hidden" }
+
+  [[widget.companion]]
+  sprite = "owl"
+  follows = "k8s"
+  click = "run"
+  moods = { authorized = "awake", expired = "asleep", unchecked = "squint", broken = "ruffled" }
+
+  [[widget.companion]]
+  sprite = "cloud"
+  follows = "gcloud"
+  click = "run"
+  moods = { authorized = "sunny", expired = "rainy", unchecked = "foggy", broken = "stormy" }
+
+[[widget]]
+type = "dot"
+follows = "vpn"
+click = "run"
+dots = { connected = "green", connecting = "yellow", down = "ring" }
+
+[[widget]]
+type = "dot"
+follows = "k8s"
+click = "run"
+dots = { authorized = "green", expired = "red", unchecked = "yellow", broken = "ring" }
+
+[[widget]]
+type = "dot"
+follows = "gcloud"
+click = "run"
+dots = { authorized = "green", expired = "red", unchecked = "yellow", broken = "ring" }
+
+[[widget]]
+type = "focus"
+id = "focus"
+after = { long = 25, longer = 35, longest = 45 }
+
+[[command]]
+id = "vpn"
+mode = "poll"
+every = 60
+timeout = 10
+cmd = ["~/.local/bin/tw", "vpn", "state", "--json"]
+selector = ".state"
+
+  [command.emit]
+  connected = ["connected"]
+  connecting = ["connecting", "reconnecting", "resolve", "tcp_connect", "wait", "auth", "auth_pending", "get_config", "assign_ip", "add_routes"]
+  down = ["$unmapped"]
+
+[[command]]
+id = "k8s"
+mode = "poll"
+cmd = ["~/.local/bin/tw", "k8s", "state", "--json"]
+selector = ".token"
+
+  [command.emit]
+  authorized = ["valid"]
+  expired = ["expired", "missing"]
+  unchecked = ["$exit:2"]
+  broken = ["$unmapped"]
+
+[[command]]
+id = "gcloud"
+mode = "poll"
+cmd = ["~/.local/bin/tw", "gcloud", "state", "--json"]
+selector = ".token"
+
+  [command.emit]
+  authorized = ["ok"]
+  expired = ["expired", "missing"]
+  unchecked = ["$exit:2"]
+  broken = ["$unmapped"]
