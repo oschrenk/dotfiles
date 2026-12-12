@@ -37,7 +37,7 @@
 ## Workflow
 
 1. Plan First: write the plan into the lific issue as checkable items
-2. Verify Plan: check in before you start building
+2. Verify Plan: check in before you start building. An answer to one planning question is not approval of the plan; build only after the user approves the whole plan
 3. Track Progress: mark items complete as you go
 4. Explain Changes: high-level summary at each step
 5. Document Results: close the issue with the checks as evidence
