@@ -42,16 +42,16 @@ in
       # The atuin daemon is a launchd agent and cannot answer a biometric prompt.
       atuinKey = {
         reference = secrets.ref "ATUIN_SYNC_KEY";
-        path = "/Users/oliver/.local/share/atuin/key";
-        owner = "oliver";
+        path = "/Users/${config.system.primaryUser}/.local/share/atuin/key";
+        owner = config.system.primaryUser;
         group = "staff";
         mode = "0400";
       };
 
       cottageIdentity = {
         reference = secrets.ref "COTTAGE_IDENTITY";
-        path = "/Users/oliver/.config/cottage/identity";
-        owner = "oliver";
+        path = "/Users/${config.system.primaryUser}/.config/cottage/identity";
+        owner = config.system.primaryUser;
         group = "staff";
         mode = "0400";
       };
@@ -103,8 +103,8 @@ in
       jiraConfig = {
         reference = secrets.ref "JIRA_CONFIG";
         kind = "file";
-        path = "/Users/oliver/.config/jira/config.yml";
-        owner = "oliver";
+        path = "/Users/${config.system.primaryUser}/.config/jira/config.yml";
+        owner = config.system.primaryUser;
         group = "staff";
         mode = "0400";
       };
