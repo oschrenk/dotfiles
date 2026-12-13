@@ -57,7 +57,6 @@ _:
       # python
       "python@3.13" # python, language
       "python@3.14" # python, language
-      "uv" # python package manager
 
       # swift
       "yapstudios/tap/sfsym" # swift, SF Symbols cli
