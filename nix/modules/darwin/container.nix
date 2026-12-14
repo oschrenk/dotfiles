@@ -38,4 +38,7 @@ in
   '';
 
   environment.systemPackages = [ pkgs.socktainer ];
+
+  # Drop once https://github.com/halfwhey/nix-apple-container/issues/6 is fixed.
+  environment.pathsToLink = [ "/libexec" ];
 }
