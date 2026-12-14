@@ -75,17 +75,28 @@ Activation restarts the container runtime, which stops the container.
 Activation then runs `container prune`, which removes every stopped container.
 Volumes carry the builder's store across that, so a recreate downloads nothing.
 
-Create the volumes once:
+Create the volumes once per image:
 
 ```bash
 container volume create nix-builder-store
 container volume create nix-builder-var
 ```
 
-Seed them from the image before the first use, and again after the image changes.
+When the image changes, remove the builder and both volumes, then create them again:
+
+```bash
+container stop nix-builder-aarch64
+container rm nix-builder-aarch64
+container volume rm nix-builder-store nix-builder-var
+```
+
+Seeding never overwrites, so seeding old volumes from a new image keeps the old Nix database and profile.
+The image's own store paths then stay unregistered, and a garbage collection in the builder can delete them.
+New volumes drop the builder's cached outputs, which later builds fetch or build again.
+
+Seed new volumes from the image before the first use.
 Apple's runtime never copies image content into a fresh volume.
-An unseeded volume hides `/nix/store`, and the container then lacks even `sh`.
-Stop the builder first, because a volume attaches to one container at a time:
+An unseeded volume hides `/nix/store`, and the container then lacks even `sh`:
 
 ```bash
 container run --rm \
