@@ -49,7 +49,12 @@
     plugins = [
       {
         name = "autopair";
-        src = pkgs.fishPlugins.autopair.src;
+        src = pkgs.fetchFromGitHub {
+          owner = "jorgebucaran";
+          repo = "autopair.fish";
+          tag = "2.0.0";
+          hash = "sha256-PDqXQXv2OyUSgYeBKs9Z2ecDHVhd+wUF+AE85G02q18=";
+        };
       }
       {
         name = "nvm";
