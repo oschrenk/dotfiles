@@ -164,3 +164,5 @@ A test build that nothing uses is "tested, not deployed". Never write "runs on <
 12. End with one concrete next action, or end. Do not end with “Let me know.”
 
 13. State a caveat once. Do not repeat a caveat or limit in later answers unless it changes the answer.
+
+14. When another agent did an action, name it as an agent: "the ops/dotfiles session pushed it". Never use a bare session name that reads like a repo or a branch.
