@@ -112,6 +112,7 @@
             ./modules/darwin/defaults/apps/com.pauldavis.crest.nix
             ./modules/darwin/defaults/apps/com.superlogical.rex.nix
             ./modules/darwin/defaults/apps/io.tailscale.ipn.macsys.nix
+            ./modules/darwin/networking.nix
             ./modules/darwin/java.nix
             inputs.nix-apple-container.darwinModules.default
             ./modules/darwin/container.nix
@@ -157,6 +158,7 @@
             ./modules/darwin/defaults/apps/com.pauldavis.crest.nix
             ./modules/darwin/defaults/apps/com.superlogical.rex.nix
             ./modules/darwin/defaults/apps/io.tailscale.ipn.macsys.nix
+            ./modules/darwin/networking.nix
             ./modules/darwin/java.nix
             inputs.nix-apple-container.darwinModules.default
             ./modules/darwin/container.nix
