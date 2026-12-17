@@ -18,22 +18,4 @@ in
     run /usr/bin/defaults write com.superlogical.rex Workspace.customThemes \
       -data "$(/usr/bin/xxd -p ${../../../config/rex/custom-themes.json} | tr -d '\n')"
   '';
-
-  launchd.agents.rex-bridge = {
-    enable = true;
-    config = {
-      ProgramArguments = [
-        "${rexCliDir}/rex"
-        "--autostart=false"
-        "do"
-        "${config.home.homeDirectory}/.config/rex/bridge.lua"
-        "--all"
-      ];
-      EnvironmentVariables.PATH = "/etc/profiles/per-user/${config.home.username}/bin:/usr/bin:/bin";
-      RunAtLoad = true;
-      KeepAlive = true;
-      StandardOutPath = "${config.home.homeDirectory}/Library/Logs/rex-bridge.log";
-      StandardErrorPath = "${config.home.homeDirectory}/Library/Logs/rex-bridge.log";
-    };
-  };
 }

@@ -24,10 +24,8 @@ sbar.bar(style.bar)
 sbar.default(style.default)
 
 sbar.add("event", "ghostty_tabs_update", "com.mitchellh.ghostty.tabsChanged")
-sbar.add("event", "rex_update")
 
 -- left
-require("items.rexsessions").new(icons.sessions, style.sessions, icons.windows, style.windows).add("left", 1)
 require("items.mission").new(mission, focus, icons.mission).add("left")
 
 -- center (manually arround the dynamic island)

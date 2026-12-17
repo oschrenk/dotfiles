@@ -51,11 +51,6 @@ local emojis = {
   ["vietnam"] = "🇻🇳",
 }
 
-local nerdfont = {
-  ["nf-cod-terminal_tmux"] = "",
-  ["nf-oct-dot_fill"] = "",
-}
-
 return {
   volume = {
     _100 = symbols["speaker.wave.3"],
@@ -81,13 +76,6 @@ return {
     netherlands = emojis["netherlands"],
     united_nations = emojis["united_nations"],
     vietnam = emojis["vietnam"],
-  },
-  sessions = {
-    tmux = nerdfont["nf-cod-terminal_tmux"],
-    ghostty = symbols["macwindow"],
-  },
-  windows = {
-    dot = nerdfont["nf-oct-dot_fill"],
   },
   workspaces = {
     ["1"] = symbols["keyboard.macwindow"],

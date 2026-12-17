@@ -77,16 +77,6 @@ return {
       line_width = 0.5,
     },
   },
-  sessions = {
-    active = palette.white,
-    inactive = palette.grey,
-    waiting = palette.orange,
-  },
-  windows = {
-    active = palette.white,
-    inactive = palette.grey,
-    waiting = palette.orange,
-  },
   workspaces = {
     active = palette.white,
     inactive = palette.grey,
