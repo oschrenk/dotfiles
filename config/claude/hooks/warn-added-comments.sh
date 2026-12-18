@@ -8,7 +8,7 @@ dir=${CLAUDE_PROJECT_DIR:-$PWD}
 cd "$dir" 2>/dev/null || exit 0
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 || exit 0
 
-found=$(git diff -U0 --no-color 2>/dev/null | awk '
+found=$(git diff -U0 --no-color -- ':(top)' ':(top,exclude,glob)**/*.md' 2>/dev/null | awk '
   /^\+\+\+ / { file = $2; sub(/^[a-z]\//, "", file); next }
   /^\+/ && !/^\+\+\+/ {
     line = substr($0, 2)
