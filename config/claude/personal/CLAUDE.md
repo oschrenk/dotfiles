@@ -89,6 +89,9 @@ When you ask me to decide, write each question in full in the reply, with its op
 Never point me to questions by number, by ticket or by artifact only.
 When you ask me to accept a result, state the result in at most five short lines in the reply, never only a link and never the full comment.
 Before you list a question, check whether a read-only command on this machine answers it.
+A value that I paste without a verb, such as a reference or a path, reports that the thing exists.
+It is not an order to create it.
+Check it with a read-only command when one exists. Never hand me the same create command twice.
 When I answer a choice you offered without naming an option, ask which option I mean before any tool call. Do not map my words onto an option yourself.
 When the work depends on a physical arrangement nobody measured — which wall, which side, which direction — draw the plan view in plain text and have me confirm it before you build.
 Do not infer an orientation from words like left, right, or "the other side", and do not spend a round on a guess that nothing in the model can check.
