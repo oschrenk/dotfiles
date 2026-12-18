@@ -102,7 +102,7 @@ For a change to a host's config, the Definition of Done includes that host runni
 A build alone is "tested, not deployed" and never closes the issue.
 Do not put the deploy under Scope; write that each host's deploy waits for the user's approval for that host.
 
-Some checks disrupt a host, for example a reboot or a service restart.
+A reboot or a service restart disrupts a host.
 Before you write one, name what it proves that the config or a static query cannot.
 `systemctl show -p After,Wants`, `systemd-analyze verify` and the rendered unit are static queries.
 If it proves nothing more, write the static check instead.
