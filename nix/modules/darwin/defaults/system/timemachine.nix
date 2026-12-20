@@ -12,5 +12,8 @@
     echo "Time Machine: Excluding directories from backups"
     tmutil addexclusion /Users/${config.system.primaryUser}/Downloads
     tmutil addexclusion /Users/${config.system.primaryUser}/Movies
+    if [ -d /Users/${config.system.primaryUser}/Projects/timewax ]; then
+      tmutil addexclusion /Users/${config.system.primaryUser}/Projects/timewax
+    fi
   '';
 }
