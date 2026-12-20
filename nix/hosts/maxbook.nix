@@ -57,7 +57,6 @@ in
   # MaxBook-specific apps (MacBook Pro with extra peripherals)
   homebrew.casks = [
     "8bitdo-ultimate-software" # controller
-    "elgato-control-center" # elgato software to control lights
     # "live-home-3d" # home designer
     "rode-central" # rode companion app (for AI-1)
     "steam" # games
