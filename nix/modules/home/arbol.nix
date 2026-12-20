@@ -40,6 +40,7 @@
           "git@github.com:oschrenk/nvim-md-todo-toggle.git"
           "git@github.com:oschrenk/obsidian-electron-window-tweaker.git"
           "git@github.com:oschrenk/obsidian-hider.git"
+          "git@github.com:oschrenk/sshush.git"
           "git@github.com:oschrenk/tui-datepicker.git"
         ];
 
