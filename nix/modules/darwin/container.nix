@@ -27,18 +27,20 @@ in
     containers.${builderName}.autoStart = lib.mkForce false;
   };
 
-  # nix.buildMachines is inert under Determinate Nix, so the builder list goes
-  # in the drop-in. The host is the ssh alias the module writes to
-  # /etc/ssh/ssh_config.d, which the root daemon reads.
-  environment.etc."nix/nix.custom.conf".text = ''
-    builders = ssh-ng://root@${builderName} aarch64-linux ${builderHome}/.ssh/nix-builder_ed25519 ${toString builderMaxJobs} ${toString builderSpeedFactor} big-parallel -
-    # Off by default, which would make this Mac fetch every input and copy it
-    # over ssh instead of letting the builder substitute its own.
-    builders-use-substitutes = true
-  '';
+  environment = {
+    # nix.buildMachines is inert under Determinate Nix, so the builder list goes
+    # in the drop-in. The host is the ssh alias the module writes to
+    # /etc/ssh/ssh_config.d, which the root daemon reads.
+    etc."nix/nix.custom.conf".text = ''
+      builders = ssh-ng://root@${builderName} aarch64-linux ${builderHome}/.ssh/nix-builder_ed25519 ${toString builderMaxJobs} ${toString builderSpeedFactor} big-parallel -
+      # Off by default, which would make this Mac fetch every input and copy it
+      # over ssh instead of letting the builder substitute its own.
+      builders-use-substitutes = true
+    '';
 
-  environment.systemPackages = [ pkgs.socktainer ];
+    systemPackages = [ pkgs.socktainer ];
 
-  # Drop once https://github.com/halfwhey/nix-apple-container/issues/6 is fixed.
-  environment.pathsToLink = [ "/libexec" ];
+    # Drop once https://github.com/halfwhey/nix-apple-container/issues/6 is fixed.
+    pathsToLink = [ "/libexec" ];
+  };
 }

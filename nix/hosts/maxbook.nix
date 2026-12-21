@@ -95,42 +95,44 @@ in
         esac
       '';
 
-      # fish.nix overrides SSH_AUTH_SOCK; keep the Rex terminal's own
-      programs.fish.loginShellInit = lib.mkMerge [
-        (lib.mkBefore "set -q REX_BLOCK; and set -g rex_ssh_auth_sock $SSH_AUTH_SOCK")
-        (lib.mkAfter "set -q rex_ssh_auth_sock; and set -x SSH_AUTH_SOCK $rex_ssh_auth_sock")
-      ];
+      programs = {
+        # fish.nix overrides SSH_AUTH_SOCK; keep the Rex terminal's own
+        fish.loginShellInit = lib.mkMerge [
+          (lib.mkBefore "set -q REX_BLOCK; and set -g rex_ssh_auth_sock $SSH_AUTH_SOCK")
+          (lib.mkAfter "set -q rex_ssh_auth_sock; and set -x SSH_AUTH_SOCK $rex_ssh_auth_sock")
+        ];
 
-      programs.ssh.settings.rex-agent = lib.hm.dag.entryBefore [ "airbook-agent" ] {
-        header = ''Match exec "/bin/sh -c 'case $SSH_AUTH_SOCK in */rex/agent/*) exec /usr/bin/ssh-add -l >/dev/null 2>&1;; esac; exit 1'"'';
-        IdentityAgent = "SSH_AUTH_SOCK";
-      };
+        ssh.settings.rex-agent = lib.hm.dag.entryBefore [ "airbook-agent" ] {
+          header = ''Match exec "/bin/sh -c 'case $SSH_AUTH_SOCK in */rex/agent/*) exec /usr/bin/ssh-add -l >/dev/null 2>&1;; esac; exit 1'"'';
+          IdentityAgent = "SSH_AUTH_SOCK";
+        };
 
-      # Before Host *: ssh keeps the first IdentityAgent it reads.
-      programs.ssh.settings.airbook-agent = lib.hm.dag.entryBefore [ "*" ] {
-        header = ''Match exec "SSH_AUTH_SOCK=%d/${airbookAgent} /usr/bin/ssh-add -l >/dev/null 2>&1"'';
-        IdentityAgent = "~/${airbookAgent}";
-      };
+        # Before Host *: ssh keeps the first IdentityAgent it reads.
+        ssh.settings.airbook-agent = lib.hm.dag.entryBefore [ "*" ] {
+          header = ''Match exec "SSH_AUTH_SOCK=%d/${airbookAgent} /usr/bin/ssh-add -l >/dev/null 2>&1"'';
+          IdentityAgent = "~/${airbookAgent}";
+        };
 
-      # op-ssh-sign only uses a forwarded agent when SSH_TTY is set, which Rex sessions lack.
-      programs.git.signing.signer = lib.mkForce "${pkgs.writeShellScript "git-ssh-sign" ''
-        case "$SSH_AUTH_SOCK" in
-          */rex/agent/*) /usr/bin/ssh-add -l >/dev/null 2>&1 && exec /usr/bin/ssh-keygen "$@" ;;
-        esac
-        sock="$HOME/${airbookAgent}"
-        if SSH_AUTH_SOCK="$sock" /usr/bin/ssh-add -l >/dev/null 2>&1; then
-          SSH_AUTH_SOCK="$sock" exec /usr/bin/ssh-keygen "$@"
-        fi
-        # ~/.ssh/rc relinks only on a TTY login, so after a reconnect the link can point at a dead
-        # socket while a live forwarded one sits next to it; relink instead of prompting on this screen
-        for s in $(ls -t "$HOME"/.ssh/agent/s.*.sshd.* 2>/dev/null); do
-          if SSH_AUTH_SOCK="$s" /usr/bin/ssh-add -l >/dev/null 2>&1; then
-            ln -sfn "$s" "$sock"
-            SSH_AUTH_SOCK="$s" exec /usr/bin/ssh-keygen "$@"
+        # op-ssh-sign only uses a forwarded agent when SSH_TTY is set, which Rex sessions lack.
+        git.signing.signer = lib.mkForce "${pkgs.writeShellScript "git-ssh-sign" ''
+          case "$SSH_AUTH_SOCK" in
+            */rex/agent/*) /usr/bin/ssh-add -l >/dev/null 2>&1 && exec /usr/bin/ssh-keygen "$@" ;;
+          esac
+          sock="$HOME/${airbookAgent}"
+          if SSH_AUTH_SOCK="$sock" /usr/bin/ssh-add -l >/dev/null 2>&1; then
+            SSH_AUTH_SOCK="$sock" exec /usr/bin/ssh-keygen "$@"
           fi
-        done
-        exec /Applications/1Password.app/Contents/MacOS/op-ssh-sign "$@"
-      ''}";
+          # ~/.ssh/rc relinks only on a TTY login, so after a reconnect the link can point at a dead
+          # socket while a live forwarded one sits next to it; relink instead of prompting on this screen
+          for s in $(ls -t "$HOME"/.ssh/agent/s.*.sshd.* 2>/dev/null); do
+            if SSH_AUTH_SOCK="$s" /usr/bin/ssh-add -l >/dev/null 2>&1; then
+              ln -sfn "$s" "$sock"
+              SSH_AUTH_SOCK="$s" exec /usr/bin/ssh-keygen "$@"
+            fi
+          done
+          exec /Applications/1Password.app/Contents/MacOS/op-ssh-sign "$@"
+        ''}";
+      };
 
       # The binary is the app's Sparkle install; an app update needs an agent restart.
       launchd.agents.rex-server = {
