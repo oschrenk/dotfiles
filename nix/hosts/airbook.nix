@@ -46,8 +46,31 @@
     let
       rexBin = "${config.home.homeDirectory}/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS";
       maxbookRex = "olivers-maxbook-rex.tail1b5360.ts.net";
+      maxbookSplash = "https://olivers-maxbook.tail1b5360.ts.net/v1";
+      splashModel = "unsloth/Qwen4-35B-A3B-GGUF";
+      splashContext = 102400;
+      splashOutput = 32000;
     in
     {
+      programs.opencode = {
+        enable = true;
+        settings = {
+          model = "maxbook/${splashModel}";
+          provider.maxbook = {
+            npm = "@ai-sdk/openai-compatible";
+            name = "MaxBook splash";
+            options.baseURL = maxbookSplash;
+            models.${splashModel} = {
+              name = "Qwen4 35B A3B";
+              limit = {
+                context = splashContext;
+                output = splashOutput;
+              };
+            };
+          };
+        };
+      };
+
       # The personal Gmail archive lives here; msgvault.nix has the schedule.
       my.msgvault.scheduler.enable = true;
 
