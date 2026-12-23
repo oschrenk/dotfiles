@@ -42,11 +42,11 @@
   };
 
   home-manager.users.${config.my.personal.username} =
-    { config, ... }:
+    { config, osConfig, ... }:
     let
       rexBin = "${config.home.homeDirectory}/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS";
-      maxbookRex = "olivers-maxbook-rex.tail1b5360.ts.net";
-      maxbookSplash = "https://olivers-maxbook.tail1b5360.ts.net/v1";
+      maxbookRex = "olivers-maxbook-rex.${osConfig.my.tailnet.domain}";
+      maxbookSplash = "https://olivers-maxbook.${osConfig.my.tailnet.domain}/v1";
       splashModel = "unsloth/Qwen4-35B-A3B-GGUF";
       splashContext = 102400;
       splashOutput = 32000;

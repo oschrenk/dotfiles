@@ -548,11 +548,11 @@
     },
     "private": {
       "locked": {
-        "lastModified": 1792802109,
-        "narHash": "sha256-m0+EJNF49zOs8vDzSjErOxnqzrCscqanpQnvaDUUW9I=",
+        "lastModified": 1797990908,
+        "narHash": "sha256-U4iidsKrDLLSMY9VbjY0F5kKl8Tz6v1nF++cpb2E2tA=",
         "ref": "refs/heads/main",
-        "rev": "da2fc0cde0b0bb7d9591190832aee6a7bcafeaf2",
-        "revCount": 2,
+        "rev": "3b3cdb0ed62b60318f37db07a78fd1ad4dee57e9",
+        "revCount": 3,
         "type": "git",
         "url": "ssh://git@github.com/oschrenk/private.nix"
       },

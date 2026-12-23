@@ -80,6 +80,7 @@
           specialArgs = inputs;
           modules = [
             inputs.private.modules.identity
+            inputs.private.modules.tailnet
             ./host.nix
             ./options.nix
             ./modules/common.nix
@@ -126,6 +127,7 @@
           specialArgs = inputs;
           modules = [
             inputs.private.modules.identity
+            inputs.private.modules.tailnet
             ./host.nix
             ./options.nix
             ./modules/common.nix

@@ -18,7 +18,7 @@ let
   splashModel = "unsloth/Qwen4-35B-A3B-GGUF";
   splashQuant = "UD-IQ3_XXS";
   splashDraft = "incoai/Qwen4-35B-A3B-DFlash2";
-  maxbookTailnetName = "olivers-maxbook.tail1b5360.ts.net";
+  maxbookTailnetName = "olivers-maxbook.${config.my.tailnet.domain}";
 in
 
 {

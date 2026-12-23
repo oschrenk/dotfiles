@@ -1,4 +1,4 @@
-_:
+{ config, ... }:
 {
   # nix-darwin owns DNS servers and search domains of every listed service.
   networking = {
@@ -9,6 +9,6 @@ _:
     ];
     dns = [ "9.9.9.9" ];
     # macOS 27.3 ignores Tailscale's supplemental search domain for short names.
-    search = [ "tail1b5360.ts.net" ];
+    search = [ config.my.tailnet.domain ];
   };
 }
