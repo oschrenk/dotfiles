@@ -69,6 +69,10 @@
             };
           };
         };
+        cli.theme = {
+          name = "system";
+          mode = "system";
+        };
       };
 
       # The personal Gmail archive lives here; msgvault.nix has the schedule.
