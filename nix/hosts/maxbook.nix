@@ -109,7 +109,7 @@ in
 
         activation.splashModels =
           let
-            hf = "${pkgs.python3Packages.huggingface-hub}/bin/hf";
+            hf = "${pkgs.splash-m1}/libexec/splash-m1/python/bin/python3 -m huggingface_hub.cli.hf";
             tailscale = "/Applications/Tailscale.app/Contents/MacOS/Tailscale";
           in
           lib.hm.dag.entryBetween [ "setupLaunchAgents" ] [ "writeBoundary" ] ''
