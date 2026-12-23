@@ -83,11 +83,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1788959125,
-        "narHash": "sha256-tpWzOYzNoSjeMZnB/XfwB6euUIWRB6L3m04lGIwo/HI=",
+        "lastModified": 1798041520,
+        "narHash": "sha256-Kfp1zd1YtmfZ7S6OM31i1kagEppi1ZyQBzw2nL65dso=",
         "owner": "oschrenk",
         "repo": "cutter",
-        "rev": "4b97c1e3a3abd39e6e8e0be993332250f1ad93a9",
+        "rev": "a597cff953a444aafa4448f73c8e336b80870cfc",
         "type": "github"
       },
       "original": {
