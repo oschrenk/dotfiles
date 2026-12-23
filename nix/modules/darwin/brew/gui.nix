@@ -25,7 +25,6 @@ _:
       "betterdisplay" # display management
       "crest-browser" # open-source web browser
       "discord" # discord client
-      "docker-desktop" # container runtime
       "google-chrome" # chromium based browser
       "handbrake-app" # video transcoder
       "heroic" # game launcher
