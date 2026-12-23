@@ -11,7 +11,7 @@ let
   # openvpn requires client auth; the server ignores it and signs in via WEB_AUTH.
   openvpnDummyAuth = pkgs.writeText "openvpn-timewax-auth" "sso\nsso\n";
 
-  splashPort = 8000;
+  splashPort = 8765;
   splashMaxMemory = "20G";
   splashMaxContext = "100K";
   splashIdleRelease = "10m";
