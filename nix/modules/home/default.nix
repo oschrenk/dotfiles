@@ -22,6 +22,7 @@
     ./findbar.nix
     ./fish.nix
     ./fzf.nix
+    ./gallery-dl.nix
     ./gh.nix
     ./ghostty.nix
     ./git.nix

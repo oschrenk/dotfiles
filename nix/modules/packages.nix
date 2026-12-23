@@ -83,7 +83,6 @@ in
       fd # system, fast find alternative
       ffmpeg # a/v, convert audio/video. bundles libx264, libxvid and libmp3lame
       firemark
-      gallery-dl
       gawk # system, GNU awk utility
       git-stack
       go-task
