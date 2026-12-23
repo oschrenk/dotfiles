@@ -37,6 +37,7 @@ in
         lific
         beeper-cli
         aerospace
+        splash-m1
         ;
       # cottage not in nixpkgs; upstream ships a prebuilt darwin binary
       cottage = prev.callPackage ../pkgs/cottage.nix { };

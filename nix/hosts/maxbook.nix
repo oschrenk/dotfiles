@@ -10,6 +10,15 @@ let
   openvpnSocket = "/var/run/openvpn-timewax.sock";
   # openvpn requires client auth; the server ignores it and signs in via WEB_AUTH.
   openvpnDummyAuth = pkgs.writeText "openvpn-timewax-auth" "sso\nsso\n";
+
+  splashPort = 8000;
+  splashMaxMemory = "20G";
+  splashMaxContext = "100K";
+  splashIdleRelease = "10m";
+  splashModel = "unsloth/Qwen4-35B-A3B-GGUF";
+  splashQuant = "UD-IQ3_XXS";
+  splashDraft = "incoai/Qwen4-35B-A3B-DFlash2";
+  maxbookTailnetName = "olivers-maxbook.tail1b5360.ts.net";
 in
 
 {
@@ -88,12 +97,30 @@ in
   home-manager.users.${config.my.personal.username} =
     { config, lib, ... }:
     {
-      home.file.".ssh/rc".text = ''
-        [ -n "$SSH_TTY" ] || exit 0
-        case "$SSH_AUTH_SOCK" in
-          "$HOME"/.ssh/agent/*.sshd.*) ln -sf "$SSH_AUTH_SOCK" ~/${airbookAgent} ;;
-        esac
-      '';
+      home = {
+        file.".ssh/rc".text = ''
+          [ -n "$SSH_TTY" ] || exit 0
+          case "$SSH_AUTH_SOCK" in
+            "$HOME"/.ssh/agent/*.sshd.*) ln -sf "$SSH_AUTH_SOCK" ~/${airbookAgent} ;;
+          esac
+        '';
+
+        packages = [ pkgs.splash-m1 ];
+
+        activation.splashModels =
+          let
+            hf = "${pkgs.python3Packages.huggingface-hub}/bin/hf";
+            tailscale = "/Applications/Tailscale.app/Contents/MacOS/Tailscale";
+          in
+          lib.hm.dag.entryBetween [ "setupLaunchAgents" ] [ "writeBoundary" ] ''
+            run ${hf} download ${splashModel} --include '${splashQuant}/*' --local-dir "$HOME/Models/${baseNameOf splashModel}" \
+              || echo "WARNING: hf download of ${splashModel} failed; splash cannot start" >&2
+            run ${hf} download ${splashDraft} --local-dir "$HOME/Models/${baseNameOf splashDraft}" \
+              || echo "WARNING: hf download of ${splashDraft} failed; splash cannot start" >&2
+            run ${tailscale} serve --bg --https=443 http://127.0.0.1:${toString splashPort} \
+              || echo "WARNING: tailscale serve failed; splash is reachable on 127.0.0.1 only" >&2
+          '';
+      };
 
       programs = {
         # fish.nix overrides SSH_AUTH_SOCK; keep the Rex terminal's own
@@ -135,25 +162,59 @@ in
       };
 
       # The binary is the app's Sparkle install; an app update needs an agent restart.
-      launchd.agents.rex-server = {
-        enable = true;
-        config = {
-          ProgramArguments = [
-            "${config.home.homeDirectory}/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex"
-            "server"
-            "run"
-            "--tailscale"
-            "--tailscale-hostname"
-            "olivers-maxbook-rex"
-          ];
-          EnvironmentVariables = {
-            PATH = "/etc/profiles/per-user/${config.home.username}/bin:/usr/bin:/bin";
-            SHELL = "/run/current-system/sw/bin/fish";
+      launchd.agents = {
+        rex-server = {
+          enable = true;
+          config = {
+            ProgramArguments = [
+              "${config.home.homeDirectory}/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex"
+              "server"
+              "run"
+              "--tailscale"
+              "--tailscale-hostname"
+              "olivers-maxbook-rex"
+            ];
+            EnvironmentVariables = {
+              PATH = "/etc/profiles/per-user/${config.home.username}/bin:/usr/bin:/bin";
+              SHELL = "/run/current-system/sw/bin/fish";
+            };
+            RunAtLoad = true;
+            KeepAlive = true;
+            StandardOutPath = "${config.home.homeDirectory}/Library/Logs/rex-server.log";
+            StandardErrorPath = "${config.home.homeDirectory}/Library/Logs/rex-server.log";
           };
-          RunAtLoad = true;
-          KeepAlive = true;
-          StandardOutPath = "${config.home.homeDirectory}/Library/Logs/rex-server.log";
-          StandardErrorPath = "${config.home.homeDirectory}/Library/Logs/rex-server.log";
+        };
+
+        splash = {
+          enable = true;
+          config = {
+            ProgramArguments = [
+              "${pkgs.splash-m1}/bin/splash"
+              "serve"
+              "--model"
+              splashModel
+              "--model-dir"
+              "${config.home.homeDirectory}/Models/${baseNameOf splashModel}/${splashQuant}/Qwen4-35B-A3B-${splashQuant}-00001-of-00002.gguf"
+              "--draft-model"
+              "${config.home.homeDirectory}/Models/${baseNameOf splashDraft}"
+              "--port"
+              (toString splashPort)
+              "--allowed-host"
+              maxbookTailnetName
+              "--max-memory"
+              splashMaxMemory
+              "--max-context"
+              splashMaxContext
+              "--idle-release"
+              splashIdleRelease
+              "--language-only"
+              "--strict-thinking"
+            ];
+            RunAtLoad = true;
+            KeepAlive = true;
+            StandardOutPath = "${config.home.homeDirectory}/Library/Logs/splash.log";
+            StandardErrorPath = "${config.home.homeDirectory}/Library/Logs/splash.log";
+          };
         };
       };
     };
