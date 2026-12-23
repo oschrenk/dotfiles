@@ -12,7 +12,9 @@ _:
           {
             name = "metadata";
             event = "post";
-            filename = "{username}_{date:%Y-%m-%d}_{post_shortcode}.json";
+            mode = "custom";
+            content-format = "{description}\n";
+            filename = "{username}_{date:%Y-%m-%d}_{post_shortcode}.txt";
           }
         ];
       };
