@@ -33,6 +33,10 @@
           "git@github.com:oschrenk/espanol.git"
         ];
 
+        external = [
+          "git@github.com:garoadjoian/SR900.git"
+        ];
+
         forks = [
           "git@github.com:oschrenk/atuin.git"
           "git@github.com:oschrenk/gitwatch-rs.git"
