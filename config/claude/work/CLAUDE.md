@@ -80,6 +80,7 @@ If the choice needs an explanation, write the explanation and a plain-text quest
 A clarifying question from Oliver gets a text answer only.
 Open-ended advice or explanations (answers to "any ideas how to...") stay prose.
 The "Questions Versus Actions" rule still wins: a question never authorizes changes by itself.
+These rules override the AskUserQuestion rules in `~/.claude/CLAUDE.md` for work sessions.
 
 ## Clipboard
 
