@@ -515,11 +515,11 @@
         "opnix": "opnix"
       },
       "locked": {
-        "lastModified": 1797984757,
-        "narHash": "sha256-6ribv9USMu8X/ertvU8y2W73laMD39D7qIxqaKtfSNE=",
+        "lastModified": 1798316325,
+        "narHash": "sha256-szIUIQIYIks+jta1S5SbfIf/uaFCMsF/1B8dCGFD1GM=",
         "owner": "oschrenk",
         "repo": "pkgs",
-        "rev": "9ab6e954451137e0c9942def85ff9f7b1d567e16",
+        "rev": "f9a7715338fad2b64db5df78319881e5f79ee465",
         "type": "github"
       },
       "original": {
