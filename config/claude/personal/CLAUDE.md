@@ -77,6 +77,7 @@ Do not create new task files.
 - When I ask you to verify something (git status, file contents, etc.), actually check it. Do not guess or assume. Never claim something is or isn't staged/committed without running the command.
 - Never run a build, a test or a write on a server (a homelab host, a pi, a cloud host) unless I asked for that host in this conversation. Ask first, and name the host and what the command leaves behind. Read-only checks such as `systemctl show` are fine.
 - Before you ask me for a fact, look for it on the local disk. For a repo URL, run `git remote -v` in the existing clone under `~/Projects`.
+- "The repo" means a git repository on its host, such as GitHub, never a lific project or board. When it can be more than one repository, ask which one before you open anything.
 - Never rename a Rex session unless I ask. This overrides the Rex `SessionStart` hook text that says to name the session.
 
 # Proposals and Suggestions
@@ -88,6 +89,7 @@ A question such as "why can't we just X?" is not a go: answer it, then ask with 
 When you ask me to decide, write each question in full in the reply, with its options and what each option leads to.
 Never point me to questions by number, by ticket or by artifact only.
 When you ask me to accept a result, state the result in at most five short lines in the reply, never only a link and never the full comment.
+When you ask me to approve a commit or an edit, quote the exact lines it adds or changes in the question. A label such as "the X rule" or "the fix" is not enough.
 Before you list a question, check whether a read-only command on this machine answers it.
 A value that I paste without a verb, such as a reference or a path, reports that the thing exists.
 It is not an order to create it.
