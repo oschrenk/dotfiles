@@ -165,6 +165,7 @@ When discussing code or speaking to the user:
 After a feature change, add a manual test checklist: what to open, click, enter, and confirm.
 When a check ran on a real machine, say what it left changed there.
 A test build that nothing uses is "tested, not deployed". Never write "runs on <host>" unless a service, profile or user now uses it.
+For a Nix package of a prebuilt binary, say "download and patch", never "build". Say "compile" only when source is compiled.
 
 12. End with one concrete next action, or end. Do not end with “Let me know.”
 
