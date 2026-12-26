@@ -64,4 +64,16 @@ in
       exit 1
     fi
   '';
+
+  # Claude Code reads .claude/CLAUDE.md from every parent directory of the
+  # working directory, whatever CLAUDE_CONFIG_DIR says. A ~/.claude link to one
+  # profile makes every session under $HOME load that profile's CLAUDE.md too.
+  home.activation.noDotClaude = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    if [ -L "$HOME/.claude" ]; then
+      run rm "$HOME/.claude"
+    elif [ -e "$HOME/.claude" ]; then
+      echo "$HOME/.claude exists and is not a symlink; move its contents into a profile under ~/.config/claude." >&2
+      exit 1
+    fi
+  '';
 }
