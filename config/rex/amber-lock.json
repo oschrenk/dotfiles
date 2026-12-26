@@ -1,0 +1,8 @@
+{
+  "format": 1,
+  "plugins": {
+    "andrew-bierman/rex-atuin": {
+      "commit": "89af1170feb90fdbbd8e724901a3bc0f5ba42162"
+    }
+  }
+}

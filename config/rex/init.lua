@@ -74,7 +74,14 @@ local amber_ok, amber = pcall(dofile, AMBER_LUA)
 if amber_ok then
   amber.setup({
     plugins = {
-      { "andrew-bierman/rex-atuin", main = "rex_atuin", opts = { chat_bin = false } },
+      {
+        "andrew-bierman/rex-atuin",
+        main = "rex_atuin",
+        opts = {
+          chat_bin = false,
+          atuin_bin = "/etc/profiles/per-user/" .. os.getenv("USER") .. "/bin/atuin",
+        },
+      },
     },
   })
 end
