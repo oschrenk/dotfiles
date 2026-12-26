@@ -69,6 +69,11 @@
         trusted = true;
       } # personal casks and fonts
       {
+        name = "rawnly/amber";
+        clone_target = "https://github.com/rawnly/amber";
+        trusted = true;
+      } # amber-rex
+      {
         name = "txn2/tap";
         trusted = true;
       } # kubefwd

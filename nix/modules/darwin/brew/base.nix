@@ -23,6 +23,7 @@ _:
 
       # macos
       "tag" # terminal, interact with macOS file tags
+      "rawnly/amber/amber-rex" # terminal, Rex plugin manager
 
       # ai
       "llm" # ai, llm on cli

@@ -2,6 +2,7 @@ local PICKER_LABEL = "sessionizer"
 local PICKER_SIZE = 0.33
 local PICKER_TOP = (1 - PICKER_SIZE) / 2
 local BACKING_SCALE = 2
+local AMBER_LUA = "/opt/homebrew/opt/amber-rex/libexec/amber.lua"
 
 local function active_window(session_id)
   local view = rex.call("session.view", { session_id = session_id })
@@ -68,3 +69,12 @@ rex.bind("alt+shift+f", function(ctx)
   })
   return true
 end)
+
+local amber_ok, amber = pcall(dofile, AMBER_LUA)
+if amber_ok then
+  amber.setup({
+    plugins = {
+      { "andrew-bierman/rex-atuin", main = "rex_atuin", opts = { chat_bin = false } },
+    },
+  })
+end
