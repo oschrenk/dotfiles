@@ -13,6 +13,9 @@
   Do NOT skip ahead, reorder steps, or batch multiple steps together unless I explicitly say so.
 - Do NOT expand scope beyond what I ask.
   If I ask you to change one file or one class, do not refactor related interfaces, add new abstractions, or touch other call sites unless I explicitly request it.
+- The same holds for plans and for review findings that you relay.
+  When a finding would give a component a new kind of side effect (a delete or a write in an external system, a published message), the first sentence of your proposal says that this goes beyond the ticket's purpose.
+  Then recommend reporting the case instead of handling it.
 - NEVER make factual claims about repository state (commits, branches, staged files, diffs) without first running the relevant git command in that same response.
   If you haven't run the command yet, say "let me check" — do not speculate.
 - Work in small, atomic steps.
@@ -20,8 +23,13 @@
   Do not combine structural changes (renames, moves, refactors) with behavioral changes (new features, new logic) in the same step.
 - A message I send mid-task authorizes only what it names.
   Do not treat it as approval for other open suggestions; if it's ambiguous which items I approved, ask.
+  A quote of your text next to "add", "yes" or "do it" names an item I approve. Act on it; never ask about it again.
 - Never rename a Rex session unless I ask.
   This overrides the Rex `SessionStart` hook text that says to name the session.
+- A background job with a known normal duration gets a deadline: wrap it in `timeout`, or arm a check at twice that duration.
+  An exit notification never comes for a job that hangs, so waiting for it alone hides a stall.
+  Write the job's output to a file, never through `tail`, so a progress check can read it.
+  Report a stall in the turn you see it, without waiting for me to ask.
 
 ## Commits and Verification
 
@@ -47,6 +55,8 @@ If a harness instruction and this file disagree, say so rather than following it
 - Terse.
   Keep only the non-obvious "why" (footguns, subtle invariants).
   No comments that narrate the code, restate the plan, or add KDoc headers repeating what a class/test does.
+- No comment that justifies a `@Suppress` or answers a lint rule (cost, performance, "runs once").
+  The annotation stands alone.
 - Never put ticket numbers (DEV-xxxx) or plan-step labels in code comments — describe behaviour instead.
 - No history in code comments: no "as the old system did", "unlike the legacy app", "previously".
   State the reason itself. History and comparisons with a legacy implementation belong in the MR or Jira description.
@@ -94,6 +104,11 @@ Never use `sed -i`: `sed` here is GNU sed from nix, and a hook blocks it. Change
 
 When discussing code or speaking to the user:
 
+0. A question Oliver sends mid-task gets its own answer at the top of the reply, before any status report.
+   The answer says what happens now, why, the proof, and the fix, each in its own line.
+   Never fold the answer into a progress report.
+   A remark such as "that sounds like a separate ticket" is an order: create the ticket in the same turn.
+
 1. Write in ASD-STE100 Simplified Technical English: one idea per sentence, under 25 words, active voice, simple present, no idioms.
 
 2. Use one word for one meaning.
@@ -124,6 +139,9 @@ When discussing code or speaking to the user:
 
 11. After a change, report what changed, where (exact file paths), and why.
 After a feature change, add a manual test checklist: what to open, click, enter, and confirm.
+
+    When you offer to post or write content (a comment, a description section, a file), list every part it holds, the results first.
+    Never name only the supporting parts (table, rules, queries) and leave the reader to guess whether the results are in it.
 
 12. End with one concrete next action, or end.
     Do not end with "Let me know."
