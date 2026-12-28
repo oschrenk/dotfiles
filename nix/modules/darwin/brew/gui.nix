@@ -1,4 +1,4 @@
-_:
+{ config, lib, ... }:
 
 # Homebrew packages for machines with a GUI (display, window manager, apps).
 # Import this module in the host file for any GUI machine.
@@ -96,4 +96,12 @@ _:
       "uBlock Origin Lite" = 6745342698;
     };
   };
+
+  system.activationScripts.postActivation.text = lib.mkAfter ''
+    if [ -d "/Applications/QuickLook Video.app" ]; then
+      for id in uk.org.marginal.qlvideo.videodecoder uk.org.marginal.qlvideo.formatreader; do
+        sudo -u ${config.system.primaryUser} pluginkit -e use -i "$id"
+      done
+    fi
+  '';
 }
