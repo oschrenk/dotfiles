@@ -51,6 +51,9 @@ in
       msgvault = prev.callPackage ../pkgs/msgvault.nix { };
       lific-mcp-headers = prev.callPackage ../pkgs/lific.nix { };
       lific-mcp = final.callPackage ../pkgs/lific-mcp.nix { };
+      hc = prev.callPackage ../pkgs/hc.nix {
+        inherit (oschrenk-pkgs.packages.${prev.stdenv.hostPlatform.system}) hc;
+      };
       # tmignore-rs not in nixpkgs; upstream ships prebuilt darwin archives
       tmignore-rs = prev.callPackage ../pkgs/tmignore-rs.nix { };
       # upstream plistwatch prints no int or float values; the grazij fork does
@@ -86,6 +89,7 @@ in
       gawk # system, GNU awk utility
       git-stack
       go-task
+      hc # books, Hardcover CLI
       htop
       httrack # network, copy websites offline
       hurl

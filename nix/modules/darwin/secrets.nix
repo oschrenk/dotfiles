@@ -72,6 +72,14 @@ in
         mode = "0400";
       };
 
+      hardcoverToken = {
+        reference = secrets.ref "HARDCOVER_API_KEY";
+        path = "/Users/${config.system.primaryUser}/.config/hc/token";
+        owner = config.system.primaryUser;
+        group = "staff";
+        mode = "0400";
+      };
+
       infuseDeployKey = {
         reference = secrets.ref "INFUSE_DEPLOY_KEY";
         path = "/Users/${config.system.primaryUser}/.ssh/gitwatch_infuse_ed25519";
