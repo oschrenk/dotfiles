@@ -97,6 +97,8 @@ in
   home-manager.users.${config.my.personal.username} =
     { config, lib, ... }:
     {
+      my.relayrunner.enable = true;
+
       home = {
         file.".ssh/rc".text = ''
           [ -n "$SSH_TTY" ] || exit 0

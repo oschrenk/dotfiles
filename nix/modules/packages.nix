@@ -49,6 +49,7 @@ in
       # msgvault not in nixpkgs; upstream ships prebuilt darwin archives, and
       # its own flake would build Go 1.27 from source
       msgvault = prev.callPackage ../pkgs/msgvault.nix { };
+      relayrunner = prev.callPackage ../pkgs/relayrunner.nix { };
       lific-mcp-headers = prev.callPackage ../pkgs/lific.nix { };
       lific-mcp = final.callPackage ../pkgs/lific-mcp.nix { };
       hc = prev.callPackage ../pkgs/hc.nix {

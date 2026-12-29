@@ -45,6 +45,7 @@
     ./orchard.nix
     ./plan.nix
     ./readline.nix
+    ./relayrunner.nix
     ./rex.nix
     ./ripgrep.nix
     ./rumdl.nix
