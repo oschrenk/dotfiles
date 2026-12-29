@@ -111,14 +111,9 @@ in
 
         activation.splashModels =
           let
-            hf = "${pkgs.splash-m1}/libexec/splash-m1/python/bin/python3 -m huggingface_hub.cli.hf";
             tailscale = "/Applications/Tailscale.app/Contents/MacOS/Tailscale";
           in
           lib.hm.dag.entryBetween [ "setupLaunchAgents" ] [ "writeBoundary" ] ''
-            run ${hf} download ${splashModel} --include '${splashQuant}/*' --local-dir "$HOME/Models/${baseNameOf splashModel}" \
-              || echo "WARNING: hf download of ${splashModel} failed; splash cannot start" >&2
-            run ${hf} download ${splashDraft} --local-dir "$HOME/Models/${baseNameOf splashDraft}" \
-              || echo "WARNING: hf download of ${splashDraft} failed; splash cannot start" >&2
             run ${tailscale} serve --bg --https=443 http://127.0.0.1:${toString splashPort} \
               || echo "WARNING: tailscale serve failed; splash is reachable on 127.0.0.1 only" >&2
           '';
