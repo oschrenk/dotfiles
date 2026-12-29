@@ -26,6 +26,7 @@ in
           # Stop rather than run jobs on the Mac itself, where they could read the token.
           "--isolated"
         ];
+        EnvironmentVariables.PATH = "/run/current-system/sw/bin:/usr/bin:/bin:/usr/sbin:/sbin";
         RunAtLoad = true;
         KeepAlive = true;
         ProcessType = "Background";
