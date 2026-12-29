@@ -32,6 +32,7 @@ in
     # Sleep on battery, stay awake on charger. Keeps maxbook reachable over
     # Tailscale while docked with the lid shut.
     ../modules/darwin/power.nix
+    ../modules/darwin/relayrunner.nix
   ];
 
   # PAM / Touch ID for sudo (survives macOS upgrades via sudo_local)
@@ -99,8 +100,6 @@ in
   home-manager.users.${config.my.personal.username} =
     { config, lib, ... }:
     {
-      my.relayrunner.enable = true;
-
       home = {
         file.".ssh/rc".text = ''
           [ -n "$SSH_TTY" ] || exit 0
