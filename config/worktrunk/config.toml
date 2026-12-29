@@ -17,3 +17,6 @@ pre-start = "~/.local/bin/tw wt overlay {{ worktree_path }} {{ repo }}"
 [projects."git.timewax.com/extjs/*"]
 pre-switch = "git -C {{ repo_path }} fetch origin"
 pre-start = "~/.local/bin/tw wt overlay {{ worktree_path }} {{ repo }}"
+
+[projects."github.com/oschrenk/*"]
+pre-start = "test ! -e {{ worktree_path }}/.envrc || direnv allow {{ worktree_path }}"
