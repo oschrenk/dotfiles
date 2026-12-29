@@ -515,11 +515,11 @@
         "opnix": "opnix"
       },
       "locked": {
-        "lastModified": 1798553311,
-        "narHash": "sha256-ALIsOH8IFCpOnFmzsf7Mj0QVOOrYhH0Dm1FHJYJk6/0=",
+        "lastModified": 1798584441,
+        "narHash": "sha256-ySmRjPP2WzGTS5oX6glCP9BvKQo6epqQJ6lF/qL4AlE=",
         "ref": "refs/heads/master",
-        "rev": "84df757530e55467d5a36cf608bce725c931e6ba",
-        "revCount": 100,
+        "rev": "add3f63aa92a02eede7c292e2f74a37c3c7537ae",
+        "revCount": 115,
         "type": "git",
         "url": "ssh://git@github.com/oschrenk/pkgs"
       },
