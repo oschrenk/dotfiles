@@ -21,6 +21,7 @@
           "git@github.com:oschrenk/kessel.git"
           "git@github.com:oschrenk/tail.git"
           "git@github.com:oschrenk/compass.git"
+          "git@github.com:oschrenk/clip.git"
         ];
 
         control = [
