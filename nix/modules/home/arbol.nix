@@ -125,6 +125,7 @@
           "git@github.com:oschrenk/keyboard.swift.git"
           "git@github.com:oschrenk/legends.git"
           "git@github.com:oschrenk/librelink.git"
+          "git@github.com:oschrenk/littleprinter.git"
           "git@github.com:oschrenk/lzsave.git"
           "git@github.com:oschrenk/meter.git"
           "git@github.com:oschrenk/mission.git"
