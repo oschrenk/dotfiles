@@ -23,10 +23,11 @@ in
         ProgramArguments = [
           (lib.getExe pkgs.relayrunner)
           "connect"
-          # Stop rather than run jobs on the Mac itself, where they could read the token.
           "--isolated"
+          "--macos"
         ];
-        EnvironmentVariables.PATH = "/run/current-system/sw/bin:/usr/bin:/bin:/usr/sbin:/sbin";
+        # Determinate's nix, so install-nix-action finds it and skips installing.
+        EnvironmentVariables.PATH = "/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin:/usr/bin:/bin:/usr/sbin:/sbin";
         RunAtLoad = true;
         KeepAlive = true;
         ProcessType = "Background";
