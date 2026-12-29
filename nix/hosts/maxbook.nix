@@ -17,7 +17,9 @@ let
   splashIdleRelease = "10m";
   splashModel = "unsloth/Qwen4-35B-A3B-GGUF";
   splashQuant = "UD-IQ3_XXS";
+  splashModelRevision = "e1bd2361e113c6445bcacb4f1f9c8b99e46a2dda";
   splashDraft = "incoai/Qwen4-35B-A3B-DFlash2";
+  splashDraftRevision = "c57d1bbcaafd9d1f76926faeec721d46328d4272";
   maxbookTailnetName = "olivers-maxbook.${config.my.tailnet.domain}";
 in
 
@@ -111,9 +113,19 @@ in
 
         activation.splashModels =
           let
+            hf = "${pkgs.splash-m1}/libexec/splash-m1/python/bin/python3 -m huggingface_hub.cli.hf";
             tailscale = "/Applications/Tailscale.app/Contents/MacOS/Tailscale";
           in
           lib.hm.dag.entryBetween [ "setupLaunchAgents" ] [ "writeBoundary" ] ''
+            if /usr/sbin/ipconfig getsummary "$(/sbin/route -n get default 2>/dev/null | /usr/bin/awk '/interface:/ { print $2 }')" 2>/dev/null \
+              | /usr/bin/grep -q 'IsExpensive : TRUE'; then
+              echo "WARNING: metered network; skipping hf download of ${splashModel} and ${splashDraft}" >&2
+            else
+              run ${hf} download ${splashModel} --revision ${splashModelRevision} --include '${splashQuant}/*' --local-dir "$HOME/Models/${baseNameOf splashModel}" \
+                || echo "WARNING: hf download of ${splashModel} failed; splash cannot start" >&2
+              run ${hf} download ${splashDraft} --revision ${splashDraftRevision} --local-dir "$HOME/Models/${baseNameOf splashDraft}" \
+                || echo "WARNING: hf download of ${splashDraft} failed; splash cannot start" >&2
+            fi
             run ${tailscale} serve --bg --https=443 http://127.0.0.1:${toString splashPort} \
               || echo "WARNING: tailscale serve failed; splash is reachable on 127.0.0.1 only" >&2
           '';
