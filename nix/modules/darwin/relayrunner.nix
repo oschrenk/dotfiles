@@ -7,7 +7,8 @@ let
   id = 502;
   home = "/Users/${user}";
   machineName = "maxbook-relayrunner-macos";
-  log = "/var/log/relayrunner.log";
+  logDir = "${home}/Library/Logs";
+  log = "${logDir}/relayrunner.log";
 in
 {
   users = {
@@ -27,6 +28,10 @@ in
       description = "RelayRunner macOS jobs";
     };
   };
+
+  system.activationScripts.users.text = lib.mkAfter ''
+    install -d -m 700 -o ${user} -g ${group} ${home}/Library ${logDir}
+  '';
 
   # Sign-in prints its URL and code to the log; the token stays in ~/.relayrunner.
   launchd.daemons.relayrunner.serviceConfig = {
