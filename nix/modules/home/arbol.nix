@@ -83,6 +83,7 @@
           "git@github.com:oschrenk/dutch-cities-gps.git"
           "git@github.com:oschrenk/icons.git"
           "git@github.com:oschrenk/progress-font.git"
+          "git@github.com:oschrenk/roast.git"
           "git@github.com:oschrenk/sf-mono-nerd-font.git"
           "git@github.com:oschrenk/woodwork.git"
         ];
